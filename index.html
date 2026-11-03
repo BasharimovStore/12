@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS TECH — Премиальные Гаджеты</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f6ff',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            900: '#0369a1',
+                            accent: '#6366f1',
+                            glow: '#a855f7'
+                        },
+                        darkbg: '#090d16',
+                        cardbg: '#111827'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #090d16;
+            color: #f3f4f6;
+            overflow-x: hidden;
+        }
+
+        /* Custom glow effects */
+        .glow-effect {
+            box-shadow: 0 0 25px -5px rgba(14, 165, 233, 0.4);
+        }
+        
+        .glow-purple {
+            box-shadow: 0 0 25px -5px rgba(168, 85, 247, 0.4);
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #38bdf8 0%, #a855f7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .bg-glass {
+            background: rgba(17, 24, 39, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+
+        /* Smooth page transition effect */
+        .page-section {
+            display: none;
+            opacity: 0;
+            transform: translateY(15px);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        .page-section.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #090d16;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1f2937;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #374151;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-brand-500 selection:text-white">
+
+    <!-- Header / Sticky Navigation -->
+    <header class="sticky top-0 z-50 bg-glass border-b border-gray-800 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#home" onclick="navigateTo('home')" class="flex items-center gap-2 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-500 to-brand-glow flex items-center justify-center text-white shadow-lg group-hover:scale-105 transition-transform">
+                    <i data-lucide="zap" class="w-6 h-6"></i>
+                </div>
+                <span class="text-2xl font-extrabold tracking-wider text-white">NEXUS<span class="text-brand-400">.</span></span>
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <nav class="hidden md:flex items-center gap-1 bg-gray-900/80 p-1.5 rounded-full border border-gray-800">
+                <button onclick="navigateTo('home')" id="nav-home" class="nav-btn px-6 py-2 rounded-full text-sm font-medium transition-all duration-300 text-white bg-brand-600 shadow-md">
+                    <span class="flex items-center gap-2"><i data-lucide="home" class="w-4 h-4"></i> Главная</span>
+                </button>
+                <button onclick="navigateTo('headphones')" id="nav-headphones" class="nav-btn px-6 py-2 rounded-full text-sm font-medium text-gray-400 hover:text-white hover:bg-gray-800/60 transition-all duration-300">
+                    <span class="flex items-center gap-2"><i data-lucide="headphones" class="w-4 h-4"></i> Наушники</span>
+                </button>
+                <button onclick="navigateTo('powerbanks')" id="nav-powerbanks" class="nav-btn px-6 py-2 rounded-full text-sm font-medium text-gray-400 hover:text-white hover:bg-gray-800/60 transition-all duration-300">
+                    <span class="flex items-center gap-2"><i data-lucide="battery-charging" class="w-4 h-4"></i> Павербанки</span>
+                </button>
+            </nav>
+
+            <!-- Right Header Actions (Cart & Mobile Menu Trigger) -->
+            <div class="flex items-center gap-3">
+                <button onclick="toggleCart()" class="relative p-2.5 rounded-xl bg-gray-800/80 hover:bg-gray-700/80 border border-gray-700 text-gray-200 transition-colors" title="Корзина">
+                    <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                    <span id="cart-badge" class="hidden absolute -top-1 -right-1 bg-brand-500 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center animate-pulse">0</span>
+                </button>
+
+                <!-- Mobile Menu Button (Toggle Button) -->
+                <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-xl bg-gray-800/80 hover:bg-gray-700/80 border border-gray-700 text-gray-200 focus:outline-none" aria-label="Открыть меню">
+                    <i data-lucide="menu" id="menu-icon-open" class="w-6 h-6"></i>
+                    <i data-lucide="x" id="menu-icon-close" class="w-6 h-6 hidden"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-gray-900 border-b border-gray-800 px-4 pt-3 pb-6 space-y-2 transition-all">
+            <p class="text-xs uppercase tracking-wider text-gray-500 font-semibold px-3 py-1">Навигация</p>
+            <button onclick="navigateTo('home'); toggleMobileMenu();" id="mobile-nav-home" class="w-full text-left px-4 py-3 rounded-xl font-medium flex items-center gap-3 text-white bg-brand-600/30 border border-brand-500/50">
+                <i data-lucide="home" class="w-5 h-5 text-brand-400"></i> Стр 1: Главная
+            </button>
+            <button onclick="navigateTo('headphones'); toggleMobileMenu();" id="mobile-nav-headphones" class="w-full text-left px-4 py-3 rounded-xl font-medium flex items-center gap-3 text-gray-300 hover:bg-gray-800 transition-colors">
+                <i data-lucide="headphones" class="w-5 h-5 text-brand-400"></i> Стр 2: Фото Наушников
+            </button>
+            <button onclick="navigateTo('powerbanks'); toggleMobileMenu();" id="mobile-nav-powerbanks" class="w-full text-left px-4 py-3 rounded-xl font-medium flex items-center gap-3 text-gray-300 hover:bg-gray-800 transition-colors">
+                <i data-lucide="battery-charging" class="w-5 h-5 text-brand-400"></i> Стр 3: Фото Павербанков
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Dynamic Content Area -->
+    <main class="flex-grow">
+        
+        <!-- PAGE 1: HOME PAGE -->
+        <section id="page-home" class="page-section active max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
+            <!-- Hero Banner -->
+            <div class="relative rounded-3xl overflow-hidden bg-gradient-to-br from-gray-900 via-gray-900 to-brand-900/40 border border-gray-800 p-8 sm:p-12 lg:p-16 mb-16">
+                <!-- Decorative background elements -->
+                <div class="absolute -right-20 -top-20 w-96 h-96 bg-brand-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -left-20 -bottom-20 w-96 h-96 bg-brand-glow/10 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative z-10">
+                    <div class="space-y-6 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-500/10 border border-brand-500/30 text-brand-400 text-xs font-semibold uppercase tracking-wider">
+                            <span class="w-2 h-2 rounded-full bg-brand-400 animate-ping"></span> Новое поколение гаджетов
+                        </div>
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-tight">
+                            Энергия и Звук <br><span class="text-gradient">Без Компромиссов</span>
+                        </h1>
+                        <p class="text-gray-400 text-lg max-w-xl mx-auto lg:mx-0 font-normal">
+                            Добро пожаловать в мир высокотехнологичных беспроводных наушников с шумоподавлением и ультрабыстрых павербанков высокой емкости.
+                        </p>
+                        <!-- Quick Page Navigation Buttons on Hero -->
+                        <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-4">
+                            <button onclick="navigateTo('headphones')" class="px-8 py-4 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-semibold transition-all shadow-lg glow-effect flex items-center justify-center gap-2 group">
+                                <i data-lucide="headphones" class="w-5 h-5 group-hover:scale-110 transition-transform"></i>
+                                Каталог Наушников
+                            </button>
+                            <button onclick="navigateTo('powerbanks')" class="px-8 py-4 rounded-xl bg-gray-800 hover:bg-gray-700 text-white border border-gray-700 font-semibold transition-all flex items-center justify-center gap-2 group">
+                                <i data-lucide="battery-charging" class="w-5 h-5 group-hover:scale-110 transition-transform text-brand-400"></i>
+                                Выбрать Павербанк
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Hero Visual Grid Showcase -->
+                    <div class="grid grid-cols-2 gap-4 relative">
+                        <div onclick="navigateTo('headphones')" class="cursor-pointer group relative rounded-2xl overflow-hidden border border-gray-800 bg-gray-800/40 hover:border-brand-500/50 transition-all">
+                            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80" alt="Headphones Showcase" class="w-full h-56 sm:h-64 object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-darkbg via-transparent to-transparent opacity-80"></div>
+                            <div class="absolute bottom-4 left-4 right-4">
+                                <span class="text-xs text-brand-400 font-semibold uppercase">Раздел 2</span>
+                                <h3 class="text-lg font-bold text-white group-hover:text-brand-400 transition-colors">Наушники →</h3>
+                            </div>
+                        </div>
+
+                        <div onclick="navigateTo('powerbanks')" class="cursor-pointer group relative rounded-2xl overflow-hidden border border-gray-800 bg-gray-800/40 hover:border-brand-glow/50 transition-all mt-6">
+                            <img src="https://images.unsplash.com/photo-1609592424074-1234c20b8d5e?auto=format&fit=crop&w=600&q=80" alt="Powerbank Showcase" class="w-full h-56 sm:h-64 object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-darkbg via-transparent to-transparent opacity-80"></div>
+                            <div class="absolute bottom-4 left-4 right-4">
+                                <span class="text-xs text-brand-glow font-semibold uppercase">Раздел 3</span>
+                                <h3 class="text-lg font-bold text-white group-hover:text-brand-glow transition-colors">Павербанки →</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+                <div class="p-6 rounded-2xl bg-cardbg border border-gray-800 hover:border-gray-700 transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-brand-500/10 border border-brand-500/20 text-brand-400 flex items-center justify-center mb-4">
+                        <i data-lucide="shield-check" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Официальная Гарантия</h3>
+                    <p class="text-gray-400 text-sm">24 месяца гарантии на всю оригинальную продукцию нашей экосистемы.</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-cardbg border border-gray-800 hover:border-gray-700 transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-brand-glow/10 border border-brand-glow/20 text-brand-glow flex items-center justify-center mb-4">
+                        <i data-lucide="truck" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Быстрая Доставка</h3>
+                    <p class="text-gray-400 text-sm">Бесплатная экспресс-доставка курьером до вашей двери при заказе от 5000 ₽.</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-cardbg border border-gray-800 hover:border-gray-700 transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-brand-400/10 border border-brand-400/20 text-brand-400 flex items-center justify-center mb-4">
+                        <i data-lucide="headphones" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Hi-Res Звук & Энергия</h3>
+                    <p class="text-gray-400 text-sm">Передовые аудиочипы и высокоскоростные аккумуляторы нового поколения.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 2: HEADPHONES PAGE -->
+        <section id="page-headphones" class="page-section max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <!-- Page Header -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 pb-6 border-b border-gray-800 gap-4">
+                <div>
+                    <span class="text-brand-400 font-semibold text-sm uppercase tracking-wider">Страница 2 из 3</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-1">Каталог Наушников</h2>
+                    <p class="text-gray-400 mt-2">Премиальный звук, активное шумоподавление и бескомпромиссный комфорт.</p>
+                </div>
+                <!-- Quick filter/counter -->
+                <div class="flex items-center gap-2 text-xs font-semibold text-gray-400 bg-gray-900 px-4 py-2 rounded-xl border border-gray-800">
+                    <i data-lucide="sliders-horizontal" class="w-4 h-4 text-brand-400"></i>
+                    <span>В наличии: 3 модели</span>
+                </div>
+            </div>
+
+            <!-- Headphones Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- Headphone Card 1 -->
+                <div class="group rounded-2xl bg-cardbg border border-gray-800 hover:border-brand-500/50 transition-all duration-300 overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div class="relative overflow-hidden aspect-[4/3] bg-gray-900">
+                            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80" 
+                                 alt="Nexus SoundPro ANC" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-3 left-3 bg-brand-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg">ХИТ ПРОДАЖ</span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-white group-hover:text-brand-400 transition-colors">Nexus SoundPro ANC</h3>
+                            <p class="text-gray-400 text-sm mt-2">Полноразмерные беспроводные наушники с интеллектуальным гибридным шумоподавлением.</p>
+                            
+                            <!-- Specifications list -->
+                            <div class="mt-4 pt-4 border-t border-gray-800/80 space-y-2 text-xs text-gray-300">
+                                <div class="flex justify-between">
+                                    <span class="text-gray-500">Время работы:</span>
+                                    <span class="font-medium">до 40 часов</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-500">Шумоподавление:</span>
+                                    <span class="font-medium">Active ANC (-45дБ)</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-500">Подключение:</span>
+                                    <span class="font-medium">Bluetooth 5.3 / LDAC</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-gray-500 block">Цена</span>
+                            <span class="text-2xl font-black text-white">14 990 ₽</span>
+                        </div>
+                        <button onclick="addToCart('Nexus SoundPro ANC', 14990)" class="px-5 py-2.5 rounded-xl bg-brand-500 hover:bg-brand-600 text-white text-sm font-semibold transition-colors flex items-center gap-2">
+                            <i data-lucide="shopping-cart" class="w-4 h-4"></i> В корзину
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Headphone Card 2 -->
+                <div class="group rounded-2xl bg-cardbg border border-gray-800 hover:border-brand-500/50 transition-all duration-300 overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div class="relative overflow-hidden aspect-[4/3] bg-gray-900">
+                            <img src="https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=800&q=80" 
+                                 alt="Nexus Air Buds Pro" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-3 left-3 bg-brand-glow text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg">NEW</span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-white group-hover:text-brand-400 transition-colors">Nexus Air Buds Pro</h3>
+                            <p class="text-gray-400 text-sm mt-2">Ультралегкие TWS-наушники с объемным 3D-звуком и влагозащитой IPX7.</p>
+                            
+                            <!-- Specifications list -->
+                            <div class="mt-4 pt-4 border-t border-gray-800/80 space-y-2 text-xs text-gray-300">
+                                <div class="flex justify-between">
+                                    <span class="text-gray-500">Время работы:</span>
+                                    <span class="font-medium">32 часа (с кейсом)</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-500">Защита:</span>
+                                    <span class="font-medium">Стандарт IPX7</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-500">Зарядка:</span>
+                                    <span class="font-medium">Беспроводная Qi</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-gray-500 block">Цена</span>
+                            <span class="text-2xl font-black text-white">9 490 ₽</span>
+                        </div>
+                        <button onclick="addToCart('Nexus Air Buds Pro', 9490)" class="px-5 py-2.5 rounded-xl bg-brand-500 hover:bg-brand-600 text-white text-sm font-semibold transition-colors flex items-center gap-2">
+                            <i data-lucide="shopping-cart" class="w-4 h-4"></i> В корзину
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Headphone Card 3 -->
+                <div class="group rounded-2xl bg-cardbg border border-gray-800 hover:border-brand-500/50 transition-all duration-300 overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div class="relative overflow-hidden aspect-[4/3] bg-gray-900">
+                            <img src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=800&q=80" 
+                                 alt="Nexus Studio Master" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-white group-hover:text-brand-400 transition-colors">Nexus Studio Master</h3>
+                            <p class="text-gray-400 text-sm mt-2">Студийные мониторные наушники для аудиофилов и работы со звуком.</p>
+                            
+                            <!-- Specifications list -->
+                            <div class="mt-4 pt-4 border-t border-gray-800/80 space-y-2 text-xs text-gray-300">
+                                <div class="flex justify-between">
+                                    <span class="text-gray-500">Динамики:</span>
+                                    <span class="font-medium">50 мм неодимовые</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-500">Частоты:</span>
+                                    <span class="font-medium">5 Гц - 40 000 Гц</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-500">Материал:</span>
+                                    <span class="font-medium">Алюминий & Эко-кожа</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-gray-500 block">Цена</span>
+                            <span class="text-2xl font-black text-white">21 990 ₽</span>
+                        </div>
+                        <button onclick="addToCart('Nexus Studio Master', 21990)" class="px-5 py-2.5 rounded-xl bg-brand-500 hover:bg-brand-600 text-white text-sm font-semibold transition-colors flex items-center gap-2">
+                            <i data-lucide="shopping-cart" class="w-4 h-4"></i> В корзину
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- PAGE 3: POWERBANKS PAGE -->
+        <section id="page-powerbanks" class="page-section max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <!-- Page Header -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 pb-6 border-b border-gray-800 gap-4">
+                <div>
+                    <span class="text-brand-glow font-semibold text-sm uppercase tracking-wider">Страница 3 из 3</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-1">Каталог Павербанков</h2>
+                    <p class="text-gray-400 mt-2">Компактные внешние аккумуляторы высокой емкости с быстрой зарядкой Power Delivery.</p>
+                </div>
+                <!-- Quick filter/counter -->
+                <div class="flex items-center gap-2 text-xs font-semibold text-gray-400 bg-gray-900 px-4 py-2 rounded-xl border border-gray-800">
+                    <i data-lucide="zap" class="w-4 h-4 text-brand-glow"></i>
+                    <span>В наличии: 3 модели</span>
+                </div>
+            </div>
+
+            <!-- Powerbanks Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- Powerbank Card 1 -->
+                <div class="group rounded-2xl bg-cardbg border border-gray-800 hover:border-brand-glow/50 transition-all duration-300 overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div class="relative overflow-hidden aspect-[4/3] bg-gray-900">
+                            <img src="https://images.unsplash.com/photo-1609592424074-1234c20b8d5e?auto=format&fit=crop&w=800&q=80" 
+                                 alt="Nexus PowerVolt 20000" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-3 left-3 bg-brand-glow text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg">ТОП ВЫБОР</span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-white group-hover:text-brand-glow transition-colors">Nexus PowerVolt 20000</h3>
+                            <p class="text-gray-400 text-sm mt-2">Флагманский аккумулятор емкостью 20 000 мАч с поддержкой зарядки ноутбуков.</p>
+                            
+                            <!-- Specifications list -->
+                            <div class="mt-4 pt-4 border-t border-gray-800/80 space-y-2 text-xs text-gray-300">
+                                <div class="flex justify-between">
+                                    <span class="text-gray-500">Емкость:</span>
+                                    <span class="font-medium text-brand-400">20 000 мАч</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-500">Мощность:</span>
+                                    <span class="font-medium">65W Power Delivery</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-500">Разъемы:</span>
+                                    <span class="font-medium">2x USB-C, 1x USB-A</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-gray-500 block">Цена</span>
+                            <span class="text-2xl font-black text-white">4 990 ₽</span>
+                        </div>
+                        <button onclick="addToCart('Nexus PowerVolt 20000', 4990)" class="px-5 py-2.5 rounded-xl bg-brand-glow hover:bg-purple-600 text-white text-sm font-semibold transition-colors flex items-center gap-2">
+                            <i data-lucide="shopping-cart" class="w-4 h-4"></i> В корзину
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Powerbank Card 2 -->
+                <div class="group rounded-2xl bg-cardbg border border-gray-800 hover:border-brand-glow/50 transition-all duration-300 overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div class="relative overflow-hidden aspect-[4/3] bg-gray-900">
+                            <img src="https://images.unsplash.com/photo-1622445268465-843d63d03701?auto=format&fit=crop&w=800&q=80" 
+                                 alt="Nexus MagCharge Slim" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-white group-hover:text-brand-glow transition-colors">Nexus MagCharge Slim</h3>
+                            <p class="text-gray-400 text-sm mt-2">Магнитный беспроводной повербанк с креплением MagSafe для смартфонов.</p>
+                            
+                            <!-- Specifications list -->
+                            <div class="mt-4 pt-4 border-t border-gray-800/80 space-y-2 text-xs text-gray-300">
+                                <div class="flex justify-between">
+                                    <span class="text-gray-500">Емкость:</span>
+                                    <span class="font-medium text-brand-400">10 000 мАч</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-500">Беспроводная зарядка:</span>
+                                    <span class="font-medium">15W MagSafe</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-500">Толщина корпуса:</span>
+                                    <span class="font-medium">всего 12 мм</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-gray-500 block">Цена</span>
+                            <span class="text-2xl font-black text-white">3 490 ₽</span>
+                        </div>
+                        <button onclick="addToCart('Nexus MagCharge Slim', 3490)" class="px-5 py-2.5 rounded-xl bg-brand-glow hover:bg-purple-600 text-white text-sm font-semibold transition-colors flex items-center gap-2">
+                            <i data-lucide="shopping-cart" class="w-4 h-4"></i> В корзину
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Powerbank Card 3 -->
+                <div class="group rounded-2xl bg-cardbg border border-gray-800 hover:border-brand-glow/50 transition-all duration-300 overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div class="relative overflow-hidden aspect-[4/3] bg-gray-900">
+                            <img src="https://images.unsplash.com/photo-1585338107529-13afc5f02586?auto=format&fit=crop&w=800&q=80" 
+                                 alt="Nexus Titan PowerStation" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-3 left-3 bg-brand-400 text-gray-950 text-xs font-bold px-3 py-1 rounded-full shadow-lg">МАКСИМУМ</span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-white group-hover:text-brand-glow transition-colors">Nexus Titan Station</h3>
+                            <p class="text-gray-400 text-sm mt-2">Сверхмощный портативный аккумулятор для путешествий и экстрима.</p>
+                            
+                            <!-- Specifications list -->
+                            <div class="mt-4 pt-4 border-t border-gray-800/80 space-y-2 text-xs text-gray-300">
+                                <div class="flex justify-between">
+                                    <span class="text-gray-500">Емкость:</span>
+                                    <span class="font-medium text-brand-400">30 000 мАч</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-500">Мощность:</span>
+                                    <span class="font-medium">100W Quick Charge</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-500">Особенности:</span>
+                                    <span class="font-medium">LED-фонарь / Дисплей</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-gray-500 block">Цена</span>
+                            <span class="text-2xl font-black text-white">6 990 ₽</span>
+                        </div>
+                        <button onclick="addToCart('Nexus Titan Station', 6990)" class="px-5 py-2.5 rounded-xl bg-brand-glow hover:bg-purple-600 text-white text-sm font-semibold transition-colors flex items-center gap-2">
+                            <i data-lucide="shopping-cart" class="w-4 h-4"></i> В корзину
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Slide-over Shopping Cart Panel -->
+    <div id="cart-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm transition-opacity">
+        <div class="fixed inset-y-0 right-0 max-w-full flex">
+            <div class="w-screen max-w-md bg-gray-900 border-l border-gray-800 p-6 flex flex-col justify-between shadow-2xl">
+                <div>
+                    <div class="flex items-center justify-between pb-4 border-b border-gray-800">
+                        <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                            <i data-lucide="shopping-bag" class="w-5 h-5 text-brand-400"></i> Ваша Корзина
+                        </h3>
+                        <button onclick="toggleCart()" class="p-2 rounded-lg text-gray-400 hover:text-white hover:bg-gray-800">
+                            <i data-lucide="x" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+
+                    <!-- Cart List -->
+                    <div id="cart-items" class="mt-6 space-y-4 max-h-[60vh] overflow-y-auto pr-1">
+                        <!-- Dynamic Cart items inserted via JS -->
+                        <div class="text-center py-8 text-gray-500">
+                            <i data-lucide="shopping-cart" class="w-12 h-12 mx-auto mb-3 opacity-30"></i>
+                            <p>Ваша корзина пока пуста</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cart Footer / Total -->
+                <div class="pt-6 border-t border-gray-800 space-y-4">
+                    <div class="flex justify-between items-center text-lg">
+                        <span class="text-gray-400">Итого:</span>
+                        <span id="cart-total" class="font-extrabold text-2xl text-white">0 ₽</span>
+                    </div>
+                    <button onclick="checkout()" class="w-full py-4 rounded-xl bg-brand-500 hover:bg-brand-600 font-bold text-white transition-colors flex items-center justify-center gap-2">
+                        Оформить Заказ
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast Message Container -->
+    <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-950 border-t border-gray-800 mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2">
+                <div class="w-6 h-6 rounded-lg bg-brand-500 flex items-center justify-center text-white text-xs font-bold">N</div>
+                <span class="text-sm font-semibold text-white">NEXUS TECH © 2026</span>
+            </div>
+            <div class="flex gap-6 text-xs text-gray-400">
+                <button onclick="navigateTo('home')" class="hover:text-white transition-colors">Стр 1: Главная</button>
+                <button onclick="navigateTo('headphones')" class="hover:text-white transition-colors">Стр 2: Наушники</button>
+                <button onclick="navigateTo('powerbanks')" class="hover:text-white transition-colors">Стр 3: Павербанки</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Logic Script -->
+    <script>
+        // Shopping Cart State
+        let cart = [];
+
+        // Navigation Page Switcher Function
+        function navigateTo(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page-section');
+            pages.forEach(page => page.classList.remove('active'));
+
+            // Show selected page
+            const targetPage = document.getElementById('page-' + pageId);
+            if (targetPage) {
+                targetPage.classList.add('active');
+            }
+
+            // Update Desktop Nav UI Active States
+            const navButtons = document.querySelectorAll('.nav-btn');
+            navButtons.forEach(btn => {
+                btn.classList.remove('bg-brand-600', 'text-white', 'shadow-md');
+                btn.classList.add('text-gray-400');
+            });
+
+            const activeNavBtn = document.getElementById('nav-' + pageId);
+            if (activeNavBtn) {
+                activeNavBtn.classList.add('bg-brand-600', 'text-white', 'shadow-md');
+                activeNavBtn.classList.remove('text-gray-400');
+            }
+
+            // Scroll smoothly to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Mobile Menu Drawer Toggle Function
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const openIcon = document.getElementById('menu-icon-open');
+            const closeIcon = document.getElementById('menu-icon-close');
+            
+            const isHidden = menu.classList.contains('hidden');
+            if (isHidden) {
+                menu.classList.remove('hidden');
+                openIcon.classList.add('hidden');
+                closeIcon.classList.remove('hidden');
+            } else {
+                menu.classList.add('hidden');
+                openIcon.classList.remove('hidden');
+                closeIcon.classList.add('hidden');
+            }
+        }
+
+        // Cart Drawer Toggle
+        function toggleCart() {
+            const modal = document.getElementById('cart-modal');
+            modal.classList.toggle('hidden');
+        }
+
+        // Add Product to Cart
+        function addToCart(title, price) {
+            const existingItem = cart.find(item => item.title === title);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ title, price, quantity: 1 });
+            }
+            updateCartUI();
+            showToast(`"${title}" добавлен в корзину`);
+        }
+
+        // Remove Product from Cart
+        function removeFromCart(title) {
+            cart = cart.filter(item => item.title !== title);
+            updateCartUI();
+        }
+
+        // Update Cart UI Counter and Total
+        function updateCartUI() {
+            const cartBadge = document.getElementById('cart-badge');
+            const cartItems = document.getElementById('cart-items');
+            const cartTotal = document.getElementById('cart-total');
+
+            const totalItemsCount = cart.reduce((acc, item) => acc + item.quantity, 0);
+            const totalPrice = cart.reduce((acc, item) => acc + (item.price * item.quantity), 0);
+
+            // Update badge
+            if (totalItemsCount > 0) {
+                cartBadge.innerText = totalItemsCount;
+                cartBadge.classList.remove('hidden');
+            } else {
+                cartBadge.classList.add('hidden');
+            }
+
+            // Render items
+            if (cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div class="text-center py-8 text-gray-500">
+                        <i data-lucide="shopping-cart" class="w-12 h-12 mx-auto mb-3 opacity-30"></i>
+                        <p>Ваша корзина пока пуста</p>
+                    </div>
+                `;
+            } else {
+                cartItems.innerHTML = cart.map(item => `
+                    <div class="flex items-center justify-between p-3 rounded-xl bg-gray-800/60 border border-gray-700/50">
+                        <div>
+                            <h4 class="text-sm font-semibold text-white">${item.title}</h4>
+                            <p class="text-xs text-brand-400 font-medium">${item.price.toLocaleString('ru-RU')} ₽ × ${item.quantity}</p>
+                        </div>
+                        <button onclick="removeFromCart('${item.title}')" class="text-gray-400 hover:text-red-400 p-1">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                `).join('');
+            }
+
+            cartTotal.innerText = `${totalPrice.toLocaleString('ru-RU')} ₽`;
+            
+            // Re-initialize Lucide Icons for dynamic content
+            lucide.createIcons();
+        }
+
+        // Custom Toast Notification System (replaces alert)
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'px-4 py-3 rounded-xl bg-gray-800 border border-brand-500/50 text-white text-sm font-medium shadow-xl flex items-center gap-2 transform transition-all duration-300 translate-y-4 opacity-0 pointer-events-auto';
+            toast.innerHTML = `<i data-lucide="check-circle" class="w-4 h-4 text-brand-400"></i> ${message}`;
+
+            container.appendChild(toast);
+            lucide.createIcons();
+
+            // Animate in
+            setTimeout(() => {
+                toast.classList.remove('translate-y-4', 'opacity-0');
+            }, 10);
+
+            // Auto dismiss
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-4');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // Checkout Action
+        function checkout() {
+            if (cart.length === 0) {
+                showToast('Добавьте товары в корзину перед оформлением!');
+                return;
+            }
+            showToast('Спасибо за заказ! Наш менеджер свяжется с вами.');
+            cart = [];
+            updateCartUI();
+            toggleCart();
+        }
+
+        // Initialize Lucide Icons on DOM Load
+        document.addEventListener("DOMContentLoaded", function() {
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
