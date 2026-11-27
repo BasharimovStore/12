@@ -41,123 +41,161 @@
             }
         }
     </script>
+    <style>
+        .glass-nav {
+            background: linear-gradient(180deg, rgba(10, 29, 51, 0.92) 0%, rgba(6, 20, 38, 0.96) 100%);
+            border: 1px solid rgba(56, 189, 248, 0.24);
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(14px);
+        }
+    </style>
 </head>
 <body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-brand-blue selection:text-white flex flex-col min-h-screen">
 
     <!-- Сповіщення (Toast) замість стандартних alert -->
     <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2.5 pointer-events-none max-w-sm w-full px-4 sm:px-0"></div>
 
-    <!-- ВЕРХНЯ ІНФОРМАЦІЙНА ПАНЕЛЬ -->
-    <div class="bg-brand-dark text-slate-300 text-xs border-b border-slate-800/80">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between">
-            <div class="flex items-center gap-4 sm:gap-6">
-                <a href="tel:+380670009988" class="flex items-center gap-1.5 hover:text-brand-blue transition-colors font-medium">
-                    <i data-lucide="phone" class="w-3.5 h-3.5 text-brand-blue"></i>
-                    <span>+38 (067) 000-99-88</span>
-                </a>
-                <span class="hidden md:flex items-center gap-1.5 text-slate-400">
-                    <i data-lucide="clock" class="w-3.5 h-3.5 text-brand-blue"></i>
-                    <span>Пн–Нд: 09:00 – 21:00</span>
-                </span>
-                <span class="hidden lg:flex items-center gap-1.5 text-slate-400">
-                    <i data-lucide="truck" class="w-3.5 h-3.5 text-brand-blue"></i>
-                    <span>Відправка в день замовлення по всій Україні</span>
-                </span>
-            </div>
-            <div class="flex items-center gap-4">
-                <a href="#advantages" class="hover:text-white transition-colors hidden sm:inline">Гарантія та повернення</a>
-                <a href="#footer-contacts" class="hover:text-white transition-colors">Контакти</a>
-                <span class="px-2 py-0.5 rounded-full bg-brand-blue/15 text-brand-glow font-semibold text-[11px] border border-brand-blue/30">
-                    UA • ₴
-                </span>
-            </div>
-        </div>
-    </div>
-
-    <!-- ОСНОВНА ШАПКА САЙТУ (Sticky Header) -->
-    <header class="sticky top-0 z-40 bg-brand-navy/95 backdrop-blur-md border-b border-slate-800 shadow-lg">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between py-3 gap-3 sm:gap-6">
-                
-                <!-- Фірмовий логотип BasharimovStore (повертає на головну сторінку) -->
-                <a href="#" onclick="navigateTo('home'); return false;" class="flex items-center gap-3 group shrink-0">
-                    <div class="relative w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-brand-dark border-2 border-brand-blue shadow-neon-sm group-hover:shadow-neon transition-all duration-300 flex items-center justify-center overflow-hidden">
-                        <div class="absolute inset-0 bg-gradient-to-tr from-brand-blue/25 via-transparent to-cyan-400/15"></div>
-                        <svg viewBox="0 0 100 100" class="w-8 h-8 sm:w-9 sm:h-9 relative z-10" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <defs>
-                                <linearGradient id="logoBlueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                                    <stop offset="0%" stop-color="#38bdf8"/>
-                                    <stop offset="50%" stop-color="#0099ff"/>
-                                    <stop offset="100%" stop-color="#0284c7"/>
-                                </linearGradient>
-                            </defs>
-                            <!-- Корона зверху -->
-                            <path d="M31 27 L25 14 L39 21 L50 11 L61 21 L75 14 L69 27 Z" fill="url(#logoBlueGrad)"/>
-                            <!-- Ліва блакитна грань літери B -->
-                            <path d="M27 36 L41 48 L41 72 L55 72 L42 86 L27 86 Z" fill="url(#logoBlueGrad)"/>
-                            <!-- Основна біла стилізована літера B -->
-                            <path d="M32 32 H58 C69 32 75 37 75 45 C75 51 71 55 65 57 C73 59 78 64 78 72 C78 81 70 86 58 86 H45 L56 73 H58 C62 73 65 71 65 68 C65 65 62 63 57 63 H45 V52 H56 C60 52 62 50 62 47 C62 44 60 42 56 42 H43 L32 32 Z" fill="#ffffff"/>
-                        </svg>
-                    </div>
-                    <div class="flex flex-col">
-                        <div class="font-display italic font-black text-lg sm:text-xl tracking-tight leading-none">
-                            <span class="text-white">Basharimov</span><span class="text-brand-blue">Store</span>
-                        </div>
-                    </div>
-                </a>
-
-                <!-- Навігаційне меню розділів -->
-                <nav class="hidden md:flex items-center gap-2 bg-slate-900/90 p-1.5 rounded-2xl border border-slate-800">
-                    <button onclick="navigateTo('home')" data-nav="home" class="nav-link-btn px-4 py-2 rounded-xl text-sm font-bold transition-all bg-brand-blue text-white shadow-neon-sm">
-                        Головна
-                    </button>
-                    <button onclick="navigateTo('headphones')" data-nav="headphones" class="nav-link-btn px-4 py-2 rounded-xl text-sm font-bold transition-all text-slate-300 hover:text-white hover:bg-slate-800 flex items-center gap-2">
-                        <i data-lucide="headphones" class="w-4 h-4 text-brand-blue"></i>
-                        <span>Навушники</span>
-                    </button>
-                    <button onclick="navigateTo('powerbanks')" data-nav="powerbanks" class="nav-link-btn px-4 py-2 rounded-xl text-sm font-bold transition-all text-slate-300 hover:text-white hover:bg-slate-800 flex items-center gap-2">
-                        <i data-lucide="battery-charging" class="w-4 h-4 text-brand-blue"></i>
-                        <span>Павербанки</span>
-                    </button>
-                </nav>
-
-                <!-- Дії користувача: Обране та Кошик -->
-                <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-                    <!-- Обране -->
-                    <button onclick="openWishlistModal()" class="relative p-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-700/80 transition-all group" title="Обрані товари">
-                        <i data-lucide="heart" class="w-5 h-5 group-hover:text-rose-400 transition-colors"></i>
-                        <span id="wishlist-badge" class="hidden absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1 rounded-full bg-rose-500 text-white text-[11px] font-bold flex items-center justify-center shadow">0</span>
-                    </button>
-
-                    <!-- Кошик -->
-                    <button onclick="openCartDrawer()" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-white border border-slate-700/80 hover:border-brand-blue/60 transition-all group relative">
-                        <div class="relative">
-                            <i data-lucide="shopping-bag" class="w-5 h-5 text-brand-blue group-hover:scale-110 transition-transform"></i>
-                            <span id="cart-badge" class="absolute -top-2 -right-2.5 min-w-[20px] h-5 px-1 rounded-full bg-brand-blue text-white text-[11px] font-bold flex items-center justify-center shadow-neon-sm">0</span>
-                        </div>
-                        <div class="hidden sm:flex flex-col text-left leading-tight pl-1">
-                            <span class="text-[10px] text-slate-400">Кошик</span>
-                            <span id="header-cart-total" class="text-xs font-bold text-white">0 ₴</span>
-                        </div>
-                    </button>
+    <!-- ВЕРХНЯ НАВІГАЦІЙНА ПАНЕЛЬ (HEADER У ФОРМАТІ СКЛЯНОЇ КАПСУЛИ) -->
+    <header class="sticky top-0 z-40 pt-3 sm:pt-4 pb-2 px-3 sm:px-6 bg-brand-dark/90 backdrop-blur-md border-b border-slate-800/60">
+        <div class="max-w-7xl mx-auto glass-nav rounded-2xl px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-3">
+            
+            <!-- Логотип зліва: круглий значок з літерою B + назва -->
+            <a href="#" onclick="navigateTo('home'); return false;" class="flex items-center gap-2.5 sm:gap-3 group shrink-0">
+                <div class="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-brand-dark border-2 border-brand-blue shadow-neon-sm group-hover:shadow-neon transition-all duration-300 flex items-center justify-center overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-tr from-brand-blue/25 via-transparent to-cyan-400/15"></div>
+                    <svg viewBox="0 0 100 100" class="w-6 h-6 sm:w-7 sm:h-7 relative z-10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="logoBlueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#38bdf8"/>
+                                <stop offset="50%" stop-color="#0099ff"/>
+                                <stop offset="100%" stop-color="#0284c7"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- Корона зверху -->
+                        <path d="M31 27 L25 14 L39 21 L50 11 L61 21 L75 14 L69 27 Z" fill="url(#logoBlueGrad)"/>
+                        <!-- Ліва блакитна грань літери B -->
+                        <path d="M27 36 L41 48 L41 72 L55 72 L42 86 L27 86 Z" fill="url(#logoBlueGrad)"/>
+                        <!-- Основна біла стилізована літера B -->
+                        <path d="M32 32 H58 C69 32 75 37 75 45 C75 51 71 55 65 57 C73 59 78 64 78 72 C78 81 70 86 58 86 H45 L56 73 H58 C62 73 65 71 65 68 C65 65 62 63 57 63 H45 V52 H56 C60 52 62 50 62 47 C62 44 60 42 56 42 H43 L32 32 Z" fill="#ffffff"/>
+                    </svg>
                 </div>
+                <div class="font-display italic font-black text-base sm:text-xl tracking-tight leading-none">
+                    <span class="text-white">Basharimov</span><span class="text-[#19a8ff]">Store</span>
+                </div>
+            </a>
 
-            </div>
-
-            <!-- Мобільна навігація розділів -->
-            <div class="flex md:hidden items-center justify-center gap-1.5 pb-3">
-                <button onclick="navigateTo('home')" data-nav="home" class="nav-link-btn flex-1 py-2 px-3 rounded-xl text-xs font-bold transition-all bg-brand-blue text-white text-center">
+            <!-- Навігаційні посилання по центру -->
+            <nav class="hidden md:flex items-center gap-6 lg:gap-7 text-sm font-medium text-slate-300">
+                <button onclick="navigateTo('home')" data-nav="home" class="nav-link-btn relative py-1 text-white font-semibold after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-full after:h-[2px] after:bg-sky-400 after:rounded-full transition-colors">
                     Головна
                 </button>
-                <button onclick="navigateTo('headphones')" data-nav="headphones" class="nav-link-btn flex-1 py-2 px-3 rounded-xl text-xs font-bold transition-all bg-slate-900 text-slate-300 border border-slate-800 text-center">
-                    Навушники
+
+                <!-- Випадаючий розділ Каталог -->
+                <div class="relative group py-2">
+                    <button type="button" data-nav="catalog" class="nav-link-btn relative py-1 text-slate-300 group-hover:text-sky-400 transition-colors flex items-center gap-1.5">
+                        <span>Каталог</span>
+                        <i data-lucide="chevron-down" class="w-4 h-4 transition-transform duration-200 group-hover:rotate-180"></i>
+                    </button>
+                    
+                    <!-- Випадаюче меню підрозділів при наведенні -->
+                    <div class="invisible opacity-0 translate-y-2 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 absolute left-0 top-full pt-2 w-56 z-50">
+                        <div class="glass-nav rounded-2xl p-2 space-y-1 shadow-2xl border border-sky-400/25">
+                            <button onclick="navigateTo('headphones')" class="w-full text-left flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-200 hover:text-white hover:bg-sky-500/20 transition-all group/item">
+                                <span class="flex items-center gap-2.5 font-semibold text-sm">
+                                    <i data-lucide="headphones" class="w-4 h-4 text-sky-400"></i>
+                                    <span>Навушники</span>
+                                </span>
+                                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300">4</span>
+                            </button>
+                            <button onclick="navigateTo('powerbanks')" class="w-full text-left flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-200 hover:text-white hover:bg-sky-500/20 transition-all group/item">
+                                <span class="flex items-center gap-2.5 font-semibold text-sm">
+                                    <i data-lucide="battery-charging" class="w-4 h-4 text-sky-400"></i>
+                                    <span>Павербанки</span>
+                                </span>
+                                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300">2</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="#delivery-payment" class="py-1 hover:text-sky-400 transition-colors">
+                    Оплата та доставка
+                </a>
+                <a href="#footer-contacts" class="py-1 hover:text-sky-400 transition-colors">
+                    Контакти
+                </a>
+            </nav>
+
+            <!-- Іконки справа: Пошук, Обране, Кошик з індикатором, Мобільне меню -->
+            <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+                <!-- Пошук -->
+                <button onclick="toggleSearchModal()" class="p-2 rounded-xl text-slate-200 hover:text-sky-400 hover:bg-sky-500/10 transition-all" aria-label="Пошук" title="Пошук по каталогу">
+                    <i data-lucide="search" class="w-5 h-5"></i>
                 </button>
-                <button onclick="navigateTo('powerbanks')" data-nav="powerbanks" class="nav-link-btn flex-1 py-2 px-3 rounded-xl text-xs font-bold transition-all bg-slate-900 text-slate-300 border border-slate-800 text-center">
-                    Павербанки
+
+                <!-- Обране -->
+                <button onclick="openWishlistModal()" class="relative p-2 rounded-xl text-slate-200 hover:text-rose-400 hover:bg-sky-500/10 transition-all" aria-label="Обране" title="Обрані товари">
+                    <i data-lucide="heart" class="w-5 h-5"></i>
+                    <span id="wishlist-badge" class="hidden absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-500 text-white text-[11px] font-bold flex items-center justify-center shadow">0</span>
+                </button>
+
+                <!-- Кошик -->
+                <button onclick="openCartDrawer()" class="relative p-2 rounded-xl text-slate-200 hover:text-sky-400 hover:bg-sky-500/10 transition-all flex items-center gap-2" aria-label="Кошик" title="Кошик">
+                    <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+                    <span id="cart-badge" class="absolute -top-0.5 -right-0.5 sm:static min-w-[18px] h-[18px] px-1 rounded-full bg-[#14a8ff] text-[11px] font-bold text-white flex items-center justify-center shadow-[0_0_8px_#14a8ff]">0</span>
+                    <span id="header-cart-total" class="hidden lg:inline text-xs font-bold text-white">0 ₴</span>
+                </button>
+
+                <!-- Мобільна кнопка меню -->
+                <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-xl text-slate-200 hover:text-sky-400 hover:bg-sky-500/10 transition-all" aria-label="Меню">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
                 </button>
             </div>
         </div>
+
+        <!-- Мобільне випадаюче меню -->
+        <div id="mobile-menu" class="hidden md:hidden max-w-7xl mx-auto mt-2 glass-nav rounded-2xl p-3 space-y-1">
+            <button onclick="navigateTo('home'); toggleMobileMenu();" data-nav="home" class="nav-link-btn w-full text-left block py-2 px-3 rounded-xl text-white font-semibold text-sm">
+                Головна
+            </button>
+            <div class="py-1.5 px-3">
+                <div class="text-xs font-bold uppercase tracking-wider text-sky-400 mb-1.5">Каталог</div>
+                <div class="pl-2 space-y-1 border-l border-sky-500/30">
+                    <button onclick="navigateTo('headphones'); toggleMobileMenu();" data-nav="headphones" class="nav-link-btn w-full text-left flex items-center gap-2 py-2 px-3 rounded-xl text-slate-200 hover:bg-sky-500/10 text-sm">
+                        <i data-lucide="headphones" class="w-4 h-4 text-sky-400"></i>
+                        <span>Навушники</span>
+                    </button>
+                    <button onclick="navigateTo('powerbanks'); toggleMobileMenu();" data-nav="powerbanks" class="nav-link-btn w-full text-left flex items-center gap-2 py-2 px-3 rounded-xl text-slate-200 hover:bg-sky-500/10 text-sm">
+                        <i data-lucide="battery-charging" class="w-4 h-4 text-sky-400"></i>
+                        <span>Павербанки</span>
+                    </button>
+                </div>
+            </div>
+            <a href="#delivery-payment" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl text-slate-200 hover:bg-sky-500/10 text-sm">
+                Оплата та доставка
+            </a>
+            <a href="#footer-contacts" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl text-slate-200 hover:bg-sky-500/10 text-sm">
+                Контакти
+            </a>
+        </div>
     </header>
+
+    <!-- МОДАЛЬНЕ ВІКНО ПОШУКУ ПО КАТАЛОГУ -->
+    <div id="search-modal" onclick="toggleSearchModal()" class="hidden fixed inset-0 z-50 bg-brand-dark/80 backdrop-blur-sm flex items-start justify-center pt-24 px-4">
+        <div onclick="event.stopPropagation()" class="w-full max-w-lg glass-nav rounded-2xl p-5 text-white">
+            <div class="flex items-center justify-between mb-3">
+                <span class="text-sm font-bold text-white flex items-center gap-2">
+                    <i data-lucide="search" class="w-4 h-4 text-sky-400"></i>
+                    <span>Пошук по каталогу</span>
+                </span>
+                <button onclick="toggleSearchModal()" class="text-slate-400 hover:text-white p-1">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <input type="text" id="global-search-input" onkeyup="handleGlobalSearch()" placeholder="Введіть назву (наприклад: AirPods, Hoco, Budi, Toroup)..." class="w-full px-4 py-3 rounded-xl bg-[#020d1a] border border-sky-500/30 text-white text-sm focus:outline-none focus:border-sky-400">
+            <div id="global-search-results" class="mt-3 space-y-2 max-h-72 overflow-y-auto"></div>
+        </div>
+    </div>
 
     <!-- ===================================================================== -->
     <!-- СТОРІНКА 1: ГОЛОВНА СТОРІНКА (Hero + 2 великі блоки вибору категорій) -->
@@ -166,136 +204,69 @@
         
         <!-- HERO-СЕКЦІЯ (Темна преміальна вітрина) -->
         <section class="relative bg-brand-dark overflow-hidden border-b border-slate-800">
+            <!-- Канвас ефекту польоту в космосі -->
+            <canvas id="space-flight-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
             <!-- Фонове неонове підсвічування -->
-            <div class="absolute top-0 left-1/4 w-96 h-96 bg-brand-blue/15 rounded-full blur-[120px] pointer-events-none"></div>
-            <div class="absolute bottom-0 right-1/4 w-80 h-80 bg-cyan-500/10 rounded-full blur-[100px] pointer-events-none"></div>
+            <div class="absolute top-0 left-1/4 w-96 h-96 bg-brand-blue/15 rounded-full blur-[120px] pointer-events-none z-0"></div>
+            <div class="absolute bottom-0 right-1/4 w-80 h-80 bg-cyan-500/10 rounded-full blur-[100px] pointer-events-none z-0"></div>
 
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14 relative z-10">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-                    
-                    <!-- Ліва частина: Заголовок, опис та швидкі кнопки -->
-                    <div class="lg:col-span-7 text-center lg:text-left space-y-5">
-                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-blue/10 border border-brand-blue/30 text-brand-glow text-xs font-semibold tracking-wide">
-                            <span class="w-2 h-2 rounded-full bg-brand-blue animate-pulse"></span>
-                            <span>Сучасна техніка для твого життя</span>
-                        </div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 relative z-10 flex flex-col items-center justify-center">
+                <!-- Центральне коло з логотипом та композицією гаджетів із файлу лого.jpeg -->
+                <div class="relative w-72 h-72 sm:w-96 sm:h-96 lg:w-[430px] lg:h-[430px] rounded-full bg-gradient-to-b from-slate-900 via-brand-dark to-black border-[3px] border-brand-blue shadow-neon flex items-center justify-center select-none overflow-hidden group">
+                    <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,153,255,0.22)_0%,transparent_70%)] pointer-events-none"></div>
 
-                        <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-black text-white leading-[1.15] tracking-tight">
-                            Оригінальний звук та <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-blue via-sky-400 to-cyan-300">безмежна енергія</span> гаджетів
-                        </h1>
+                    <img
+                        src="https://drive.google.com/thumbnail?id=14CzrlhQ8CSGxwSKm3ubT-SILv8c-6T2I&sz=w1000"
+                        alt="BasharimovStore — Техніка, яка працює на тебе"
+                        class="w-full h-full object-cover rounded-full relative z-10 transition-transform duration-500 group-hover:scale-105"
+                        onerror="this.onerror=null; this.src='https://placehold.co/860x860/0b0f17/0099ff?text=BasharimovStore';"
+                    >
+                </div>
 
-                        <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-                            <strong class="text-white">BasharimovStore</strong> — спеціалізований магазин преміальної електроніки. Обирайте перевірені навушники та потужні павербанки з гарантією та відправкою по Україні в день замовлення.
-                        </p>
-
-                        <!-- Швидкі кнопки переходу в розділи -->
-                        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-2">
-                            <button onclick="navigateTo('headphones')" class="flex items-center gap-2.5 bg-brand-blue hover:bg-sky-500 text-white font-bold px-6 py-3.5 rounded-2xl shadow-neon transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0">
-                                <i data-lucide="headphones" class="w-5 h-5"></i>
-                                <span>Перейти до навушників</span>
-                            </button>
-                            <button onclick="navigateTo('powerbanks')" class="flex items-center gap-2.5 bg-slate-800/90 hover:bg-slate-700 text-white font-bold px-6 py-3.5 rounded-2xl border border-slate-700 hover:border-brand-blue/60 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0">
-                                <i data-lucide="battery-charging" class="w-5 h-5 text-brand-blue"></i>
-                                <span>Перейти до павербанків</span>
-                            </button>
-                        </div>
-
-                        <!-- 4 фірмові переваги -->
-                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-slate-800/80">
-                            <div class="flex items-center gap-2.5 bg-slate-900/60 p-2.5 rounded-xl border border-slate-800/80">
-                                <div class="w-8 h-8 rounded-lg bg-brand-blue/15 text-brand-blue flex items-center justify-center shrink-0">
-                                    <i data-lucide="shield-check" class="w-4 h-4"></i>
-                                </div>
-                                <span class="text-xs font-semibold text-slate-200 leading-tight">Гарантія якості</span>
-                            </div>
-                            <div class="flex items-center gap-2.5 bg-slate-900/60 p-2.5 rounded-xl border border-slate-800/80">
-                                <div class="w-8 h-8 rounded-lg bg-brand-blue/15 text-brand-blue flex items-center justify-center shrink-0">
-                                    <i data-lucide="truck" class="w-4 h-4"></i>
-                                </div>
-                                <span class="text-xs font-semibold text-slate-200 leading-tight">Швидка доставка</span>
-                            </div>
-                            <div class="flex items-center gap-2.5 bg-slate-900/60 p-2.5 rounded-xl border border-slate-800/80">
-                                <div class="w-8 h-8 rounded-lg bg-brand-blue/15 text-brand-blue flex items-center justify-center shrink-0">
-                                    <i data-lucide="package" class="w-4 h-4"></i>
-                                </div>
-                                <span class="text-xs font-semibold text-slate-200 leading-tight">Широкий асортимент</span>
-                            </div>
-                            <div class="flex items-center gap-2.5 bg-slate-900/60 p-2.5 rounded-xl border border-slate-800/80">
-                                <div class="w-8 h-8 rounded-lg bg-brand-blue/15 text-brand-blue flex items-center justify-center shrink-0">
-                                    <i data-lucide="star" class="w-4 h-4"></i>
-                                </div>
-                                <span class="text-xs font-semibold text-slate-200 leading-tight">Найкращі ціни</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Права частина: Фірмова емблема BasharimovStore -->
-                    <div class="lg:col-span-5 flex justify-center">
-                        <div class="relative w-72 h-72 sm:w-80 sm:h-80 rounded-full bg-gradient-to-b from-slate-900 via-brand-dark to-black border-[3px] border-brand-blue shadow-neon flex flex-col items-center justify-center p-6 text-center select-none overflow-hidden group">
-                            <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,153,255,0.22)_0%,transparent_70%)]"></div>
-                            
-                            <i data-lucide="headphones" class="w-20 h-20 text-brand-blue/15 absolute top-6 right-7 rotate-12 transition-transform duration-500 group-hover:scale-110"></i>
-                            <i data-lucide="battery-charging" class="w-16 h-16 text-brand-blue/15 absolute bottom-10 left-8 -rotate-12 transition-transform duration-500 group-hover:scale-110"></i>
-
-                            <!-- Центральний знак B + Корона -->
-                            <div class="relative z-10 mb-3">
-                                <svg viewBox="0 0 100 100" class="w-28 h-28 sm:w-32 sm:h-32 drop-shadow-[0_0_15px_rgba(0,153,255,0.5)]" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M31 27 L25 14 L39 21 L50 11 L61 21 L75 14 L69 27 Z" fill="#0099ff"/>
-                                    <path d="M27 36 L41 48 L41 72 L55 72 L42 86 L27 86 Z" fill="#0099ff"/>
-                                    <path d="M32 32 H58 C69 32 75 37 75 45 C75 51 71 55 65 57 C73 59 78 64 78 72 C78 81 70 86 58 86 H45 L56 73 H58 C62 73 65 71 65 68 C65 65 62 63 57 63 H45 V52 H56 C60 52 62 50 62 47 C62 44 60 42 56 42 H43 L32 32 Z" fill="#ffffff"/>
-                                </svg>
-                            </div>
-
-                            <!-- Напис BasharimovStore -->
-                            <div class="relative z-10 font-display italic font-black text-2xl sm:text-[28px] tracking-tight leading-none">
-                                <span class="text-white">Basharimov</span><span class="text-brand-blue">Store</span>
-                            </div>
-                        </div>
-                    </div>
-
+                <!-- Швидкі кнопки переходу в розділи під колом -->
+                <div class="flex flex-wrap items-center justify-center gap-3.5 pt-7 relative z-10">
+                    <button onclick="navigateTo('headphones')" class="flex items-center gap-2.5 bg-brand-blue hover:bg-sky-500 text-white font-bold px-6 py-3.5 rounded-2xl shadow-neon transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0">
+                        <i data-lucide="headphones" class="w-5 h-5"></i>
+                        <span>Перейти до навушників</span>
+                    </button>
+                    <button onclick="navigateTo('powerbanks')" class="flex items-center gap-2.5 bg-slate-800/90 hover:bg-slate-700 text-white font-bold px-6 py-3.5 rounded-2xl border border-slate-700 hover:border-brand-blue/60 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0">
+                        <i data-lucide="battery-charging" class="w-5 h-5 text-brand-blue"></i>
+                        <span>Перейти до павербанків</span>
+                    </button>
                 </div>
             </div>
         </section>
 
-        <!-- ДВА ВЕЛИКІ КЛІКАБЕЛЬНІ БЛОКИ ВИБОРУ КАТЕГОРІЙ (Навушники та Павербанки) -->
-        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 w-full flex-1 flex flex-col justify-center">
-            <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
-                <span class="inline-block px-3 py-1 rounded-full bg-brand-blue/10 text-brand-blue text-xs font-extrabold uppercase tracking-wider mb-2">
-                    Каталог магазину
-                </span>
-                <h2 class="font-display text-2xl sm:text-4xl font-black text-slate-900">Оберіть розділ техніки</h2>
-                <p class="text-sm sm:text-base text-slate-500 mt-2">
-                    Натисніть на потрібну категорію, щоб відкрити сторінку з усіма доступними моделями
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
+        <!-- ДВА ВЕЛИКІ КЛІКАБЕЛЬНІ БЛОКИ ВИБОРУ КАТЕГОРІЙ ПОРУЧ (Навушники та Павербанки) -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 w-full flex-1 flex flex-col justify-center">
+            <div class="grid grid-cols-2 gap-3 sm:gap-6 lg:gap-8">
                 
                 <!-- ВЕЛИКИЙ БЛОК 1: НАВУШНИКИ -->
-                <div onclick="navigateTo('headphones')" role="button" tabindex="0" class="cursor-pointer group relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-dark via-brand-navy to-slate-900 p-7 sm:p-10 border-2 border-slate-800 hover:border-brand-blue transition-all duration-300 shadow-xl hover:shadow-neon flex flex-col sm:flex-row items-center justify-between gap-6">
+                <div onclick="navigateTo('headphones')" role="button" tabindex="0" class="cursor-pointer group relative overflow-hidden rounded-2xl sm:rounded-3xl bg-gradient-to-br from-brand-dark via-brand-navy to-slate-900 p-4 sm:p-8 lg:p-10 border-2 border-slate-800 hover:border-brand-blue transition-all duration-300 shadow-xl hover:shadow-neon flex flex-col xl:flex-row items-center justify-between gap-4 sm:gap-6">
                     <!-- Неонове світіння на фоні -->
                     <div class="absolute -right-12 -bottom-12 w-56 h-56 bg-brand-blue/20 rounded-full blur-3xl group-hover:bg-brand-blue/30 transition-all pointer-events-none"></div>
                     
-                    <div class="relative z-10 space-y-4 text-center sm:text-left flex-1">
-                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-xl bg-brand-blue/20 border border-brand-blue/30 text-brand-glow text-xs font-bold uppercase tracking-wider">
+                    <div class="relative z-10 space-y-2.5 sm:space-y-4 text-center xl:text-left flex-1">
+                        <div class="inline-flex items-center gap-2 px-2.5 sm:px-3 py-1 rounded-xl bg-brand-blue/20 border border-brand-blue/30 text-brand-glow text-[10px] sm:text-xs font-bold uppercase tracking-wider">
                             <span>4 моделі в наявності</span>
                         </div>
-                        <h3 class="font-display text-3xl sm:text-4xl font-black text-white group-hover:text-brand-glow transition-colors">
+                        <h3 class="font-display text-xl sm:text-3xl lg:text-4xl font-black text-white group-hover:text-brand-glow transition-colors">
                             Навушники
                         </h3>
-                        <p class="text-sm text-slate-300 leading-relaxed">
-                            Добірка перевірених моделей: Hoco Air Pro 2 з шумозаглушенням, AirPods Pro 2 (з робочим шумозаглушенням), AirPods 4 (ANC) та повнорозмірні Бездротові Навушники.
+                        <p class="hidden sm:block text-xs sm:text-sm text-slate-300 leading-relaxed">
+                            Популярні моделі бездротових навушників: Hoco Air Pro 2 з шумозаглушенням, AirPods Pro 2 (з робочим шумозаглушенням), AirPods 4 (ANC) та повнорозмірні Бездротові Навушники.
                         </p>
-                        <div class="pt-2">
-                            <span class="inline-flex items-center gap-2.5 bg-brand-blue group-hover:bg-sky-500 text-white font-bold text-sm px-6 py-3.5 rounded-2xl shadow-neon-sm transition-all group-hover:translate-x-1">
-                                <span>Відкрити каталог навушників</span>
-                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        <div class="pt-1 sm:pt-2">
+                            <span class="inline-flex items-center justify-center gap-1.5 sm:gap-2.5 bg-brand-blue group-hover:bg-sky-500 text-white font-bold text-xs sm:text-sm px-3.5 sm:px-6 py-2.5 sm:py-3.5 rounded-xl sm:rounded-2xl shadow-neon-sm transition-all group-hover:translate-x-1">
+                                <span>Відкрити каталог</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4 shrink-0"></i>
                             </span>
                         </div>
                     </div>
 
                     <!-- Кастомна деталізована SVG-ілюстрація преміальних навушників -->
-                    <div class="relative z-10 w-44 h-44 sm:w-52 sm:h-52 rounded-3xl bg-slate-900/90 border border-slate-700/80 group-hover:border-brand-blue/60 flex items-center justify-center shrink-0 p-4 shadow-inner group-hover:scale-105 transition-transform duration-300">
+                    <div class="relative z-10 w-28 h-28 sm:w-44 sm:h-44 lg:w-52 lg:h-52 rounded-2xl sm:rounded-3xl bg-slate-900/90 border border-slate-700/80 group-hover:border-brand-blue/60 flex items-center justify-center shrink-0 p-3 sm:p-4 shadow-inner group-hover:scale-105 transition-transform duration-300">
                         <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-[0_10px_20px_rgba(0,153,255,0.3)]" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <defs>
                                 <linearGradient id="hpCupGrad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -329,30 +300,30 @@
                 </div>
 
                 <!-- ВЕЛИКИЙ БЛОК 2: ПАВЕРБАНКИ -->
-                <div onclick="navigateTo('powerbanks')" role="button" tabindex="0" class="cursor-pointer group relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-dark via-brand-navy to-slate-900 p-7 sm:p-10 border-2 border-slate-800 hover:border-brand-blue transition-all duration-300 shadow-xl hover:shadow-neon flex flex-col sm:flex-row items-center justify-between gap-6">
+                <div onclick="navigateTo('powerbanks')" role="button" tabindex="0" class="cursor-pointer group relative overflow-hidden rounded-2xl sm:rounded-3xl bg-gradient-to-br from-brand-dark via-brand-navy to-slate-900 p-4 sm:p-8 lg:p-10 border-2 border-slate-800 hover:border-brand-blue transition-all duration-300 shadow-xl hover:shadow-neon flex flex-col xl:flex-row items-center justify-between gap-4 sm:gap-6">
                     <!-- Неонове світіння на фоні -->
                     <div class="absolute -right-12 -bottom-12 w-56 h-56 bg-cyan-500/20 rounded-full blur-3xl group-hover:bg-cyan-500/30 transition-all pointer-events-none"></div>
                     
-                    <div class="relative z-10 space-y-4 text-center sm:text-left flex-1">
-                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-xl bg-brand-blue/20 border border-brand-blue/30 text-brand-glow text-xs font-bold uppercase tracking-wider">
-                            <span>6 моделей в наявності</span>
+                    <div class="relative z-10 space-y-2.5 sm:space-y-4 text-center xl:text-left flex-1">
+                        <div class="inline-flex items-center gap-2 px-2.5 sm:px-3 py-1 rounded-xl bg-brand-blue/20 border border-brand-blue/30 text-brand-glow text-[10px] sm:text-xs font-bold uppercase tracking-wider">
+                            <span>2 моделі в наявності</span>
                         </div>
-                        <h3 class="font-display text-3xl sm:text-4xl font-black text-white group-hover:text-brand-glow transition-colors">
+                        <h3 class="font-display text-xl sm:text-3xl lg:text-4xl font-black text-white group-hover:text-brand-glow transition-colors">
                             Павербанки
                         </h3>
-                        <p class="text-sm text-slate-300 leading-relaxed">
-                            Надійні зовнішні акумулятори з LED-дисплеями та швидкою зарядкою: Baseus Bipow 20W, Xiaomi Ultra Compact, Anker PowerCore, Hoco J101A, Baseus Adaman 65W та Apple MagSafe.
+                        <p class="hidden sm:block text-xs sm:text-sm text-slate-300 leading-relaxed">
+                            Надійні зовнішні акумулятори з LED-дисплеями та швидкою зарядкою: Power Bank Budi 22.5W 10000 mAh та Toroup TB-N14L (20000 mAh) 4-in-1.
                         </p>
-                        <div class="pt-2">
-                            <span class="inline-flex items-center gap-2.5 bg-brand-blue group-hover:bg-sky-500 text-white font-bold text-sm px-6 py-3.5 rounded-2xl shadow-neon-sm transition-all group-hover:translate-x-1">
-                                <span>Відкрити каталог павербанків</span>
-                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        <div class="pt-1 sm:pt-2">
+                            <span class="inline-flex items-center justify-center gap-1.5 sm:gap-2.5 bg-brand-blue group-hover:bg-sky-500 text-white font-bold text-xs sm:text-sm px-3.5 sm:px-6 py-2.5 sm:py-3.5 rounded-xl sm:rounded-2xl shadow-neon-sm transition-all group-hover:translate-x-1">
+                                <span>Відкрити каталог</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4 shrink-0"></i>
                             </span>
                         </div>
                     </div>
 
                     <!-- Кастомна деталізована SVG-ілюстрація потужного павербанка з дисплеєм -->
-                    <div class="relative z-10 w-44 h-44 sm:w-52 sm:h-52 rounded-3xl bg-slate-900/90 border border-slate-700/80 group-hover:border-brand-blue/60 flex items-center justify-center shrink-0 p-4 shadow-inner group-hover:scale-105 transition-transform duration-300">
+                    <div class="relative z-10 w-28 h-28 sm:w-44 sm:h-44 lg:w-52 lg:h-52 rounded-2xl sm:rounded-3xl bg-slate-900/90 border border-slate-700/80 group-hover:border-brand-blue/60 flex items-center justify-center shrink-0 p-3 sm:p-4 shadow-inner group-hover:scale-105 transition-transform duration-300">
                         <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-[0_10px_20px_rgba(0,153,255,0.3)]" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <defs>
                                 <linearGradient id="pbBodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -435,7 +406,7 @@
                         </button>
                         <button onclick="navigateTo('powerbanks')" id="switch-btn-powerbanks" class="px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2 text-slate-300 hover:text-white hover:bg-slate-800">
                             <i data-lucide="battery-charging" class="w-4 h-4 text-brand-blue"></i>
-                            <span>Павербанки (6)</span>
+                            <span>Павербанки (2)</span>
                         </button>
                     </div>
                 </div>
@@ -462,37 +433,37 @@
 
     </div>
 
-    <!-- ІНФОРМАЦІЙНИЙ БЛОК ПЕРЕВАГ -->
-    <section id="advantages" class="bg-white border-t border-slate-200/80 py-12">
+    <!-- ІНФОРМАЦІЙНИЙ БЛОК ОПЛАТИ ТА ДОСТАВКИ -->
+    <section id="delivery-payment" class="bg-white border-t border-slate-200/80 py-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-2xl mx-auto mb-10">
-                <span class="text-xs font-bold uppercase tracking-widest text-brand-blue">Чому обирають BasharimovStore</span>
-                <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Техніка, яка працює на тебе</h2>
+                <span class="text-xs font-bold uppercase tracking-widest text-brand-blue">Оплата та доставка по Україні</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Зручне отримання та гарантія</h2>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/70 hover:border-brand-blue/50 transition-all">
                     <div class="w-12 h-12 rounded-2xl bg-brand-navy text-brand-blue flex items-center justify-center mb-4 shadow-sm">
-                        <i data-lucide="shield-check" class="w-6 h-6"></i>
-                    </div>
-                    <h3 class="font-bold text-base text-slate-900 mb-1.5">Гарантія якості</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed">Тільки оригінальні пристрої з серійними номерами, що перевіряються, та гарантією до 12 місяців.</p>
-                </div>
-
-                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/70 hover:border-brand-blue/50 transition-all">
-                    <div class="w-12 h-12 rounded-2xl bg-brand-navy text-brand-blue flex items-center justify-center mb-4 shadow-sm">
                         <i data-lucide="truck" class="w-6 h-6"></i>
                     </div>
-                    <h3 class="font-bold text-base text-slate-900 mb-1.5">Швидка доставка</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed">Відправляємо замовлення Новою Поштою в день оформлення. Доставка по Україні за 1–2 дні.</p>
+                    <h3 class="font-bold text-base text-slate-900 mb-1.5">Доставка Новою Поштою</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Відправляємо замовлення у відділення або поштомат у день оформлення. Доставка по Україні за 1–2 дні.</p>
                 </div>
 
                 <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/70 hover:border-brand-blue/50 transition-all">
                     <div class="w-12 h-12 rounded-2xl bg-brand-navy text-brand-blue flex items-center justify-center mb-4 shadow-sm">
-                        <i data-lucide="package-check" class="w-6 h-6"></i>
+                        <i data-lucide="wallet" class="w-6 h-6"></i>
                     </div>
-                    <h3 class="font-bold text-base text-slate-900 mb-1.5">Широкий асортимент</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed">Ретельно відібрані топові моделі навушників та павербанків для роботи, подорожей та спорту.</p>
+                    <h3 class="font-bold text-base text-slate-900 mb-1.5">Оплата при отриманні</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Можливість оглянути та перевірити товар на пошті перед оплатою (накладений платіж) або оплата онлайн на картку.</p>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/70 hover:border-brand-blue/50 transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-brand-navy text-brand-blue flex items-center justify-center mb-4 shadow-sm">
+                        <i data-lucide="shield-check" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-bold text-base text-slate-900 mb-1.5">Гарантія та обмін 14 днів</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Усі навушники та павербанки перевіряються перед відправкою та мають гарантію якості.</p>
                 </div>
 
                 <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/70 hover:border-brand-blue/50 transition-all">
@@ -500,7 +471,7 @@
                         <i data-lucide="badge-percent" class="w-6 h-6"></i>
                     </div>
                     <h3 class="font-bold text-base text-slate-900 mb-1.5">Найкращі ціни</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed">Чесна вартість без прихованих комісій, регулярні знижки та оплата при отриманні без передоплат.</p>
+                    <p class="text-sm text-slate-600 leading-relaxed">Чесна вартість без прихованих комісій та регулярні акційні пропозиції на популярні моделі.</p>
                 </div>
             </div>
         </div>
@@ -567,8 +538,8 @@
                 <div>
                     <h4 class="font-bold text-white text-sm uppercase tracking-wider mb-4">Клієнтам</h4>
                     <ul class="space-y-2.5 text-sm text-slate-400">
-                        <li><a href="#advantages" class="hover:text-brand-blue transition-colors">Оплата і доставка</a></li>
-                        <li><a href="#advantages" class="hover:text-brand-blue transition-colors">Гарантія та обмін 14 днів</a></li>
+                        <li><a href="#delivery-payment" class="hover:text-brand-blue transition-colors">Оплата і доставка</a></li>
+                        <li><a href="#delivery-payment" class="hover:text-brand-blue transition-colors">Гарантія та обмін 14 днів</a></li>
                         <li><button onclick="openWishlistModal()" class="hover:text-brand-blue transition-colors">Обрані товари</button></li>
                         <li><button onclick="openCartDrawer()" class="hover:text-brand-blue transition-colors">Кошик замовлення</button></li>
                     </ul>
@@ -627,7 +598,10 @@
             <i data-lucide="x" class="w-6 h-6"></i>
         </button>
         <div onclick="event.stopPropagation()" class="max-w-2xl w-full flex flex-col items-center gap-3">
-            <div id="lightbox-stage" class="w-full aspect-[4/3] rounded-2xl overflow-hidden border border-slate-700 shadow-2xl bg-brand-navy"></div>
+            <div id="lightbox-stage" class="w-full aspect-[4/3] rounded-2xl overflow-hidden border border-slate-700 shadow-2xl bg-brand-navy flex items-center justify-center">
+                <img id="lightbox-img" src="" alt="" class="w-full h-full object-contain">
+                <iframe id="lightbox-video" src="" allow="autoplay; encrypted-media" allowfullscreen class="hidden w-full h-full border-0"></iframe>
+            </div>
             <p id="lightbox-caption" class="text-sm font-medium text-slate-200 text-center bg-slate-900/80 px-4 py-1.5 rounded-full border border-slate-700"></p>
         </div>
     </div>
@@ -684,140 +658,27 @@
             const illustrations = {
                 // --- НАВУШНИКИ (4 моделі) ---
                 'hoco-air-pro-2': `
-                    <svg viewBox="0 0 320 240" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <svg viewBox="0 0 240 180" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <defs>
-                            <radialGradient id="hocoStudioBg" cx="50%" cy="45%" r="65%">
-                                <stop offset="0%" stop-color="#f8fafc"/>
-                                <stop offset="65%" stop-color="#e2e8f0"/>
-                                <stop offset="100%" stop-color="#cbd5e1"/>
-                            </radialGradient>
-                            <linearGradient id="hocoWhiteBody" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stop-color="#ffffff"/>
-                                <stop offset="65%" stop-color="#f1f5f9"/>
-                                <stop offset="100%" stop-color="#cbd5e1"/>
-                            </linearGradient>
-                            <linearGradient id="hocoLidGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                                <stop offset="0%" stop-color="#f8fafc"/>
-                                <stop offset="100%" stop-color="#e2e8f0"/>
+                            <linearGradient id="hocoCase" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#334155"/>
+                                <stop offset="100%" stop-color="#0f172a"/>
                             </linearGradient>
                         </defs>
-                        <rect width="320" height="240" fill="url(#hocoStudioBg)"/>
-                        <ellipse cx="160" cy="204" rx="92" ry="16" fill="#0f172a" fill-opacity="0.14"/>
-                        <!-- Відкрита верхня кришка кейса -->
-                        <path d="M92 92 C92 50, 228 50, 228 92 L228 108 H92 Z" fill="url(#hocoLidGrad)" stroke="#cbd5e1" stroke-width="2"/>
-                        <ellipse cx="132" cy="82" rx="24" ry="13" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1"/>
-                        <ellipse cx="188" cy="82" rx="24" ry="13" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1"/>
-                        <!-- Лівий навушник у кейсі -->
-                        <g>
-                            <rect x="116" y="84" width="16" height="30" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-                            <ellipse cx="122" cy="83" rx="16" ry="13" fill="url(#hocoWhiteBody)" stroke="#cbd5e1" stroke-width="1.5"/>
-                            <ellipse cx="107" cy="83" rx="6" ry="9" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
-                            <rect x="122" y="77" width="4" height="10" rx="2" transform="rotate(-25 122 77)" fill="#1e293b"/>
-                        </g>
-                        <!-- Правий навушник у кейсі -->
-                        <g>
-                            <rect x="188" y="84" width="16" height="30" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-                            <ellipse cx="198" cy="83" rx="16" ry="13" fill="url(#hocoWhiteBody)" stroke="#cbd5e1" stroke-width="1.5"/>
-                            <ellipse cx="213" cy="83" rx="6" ry="9" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
-                            <rect x="193" y="77" width="4" height="10" rx="2" transform="rotate(25 193 77)" fill="#1e293b"/>
-                        </g>
-                        <!-- Основний білий корпус кейса -->
-                        <rect x="92" y="106" width="136" height="90" rx="30" fill="url(#hocoWhiteBody)" stroke="#cbd5e1" stroke-width="2"/>
-                        <path d="M94 108 H226" stroke="#94a3b8" stroke-width="1.5"/>
-                        <!-- Зелений LED індикатор -->
-                        <circle cx="160" cy="134" r="7" fill="#22c55e" fill-opacity="0.25"/>
-                        <circle cx="160" cy="134" r="3.5" fill="#16a34a"/>
-                        <!-- Фірмовий напис hoco. -->
-                        <text x="160" y="168" text-anchor="middle" fill="#94a3b8" font-family="Montserrat, sans-serif" font-weight="800" font-size="16" letter-spacing="0.5">hoco.</text>
-                    </svg>
-                `,
-                'hoco-live-case': `
-                    <svg viewBox="0 0 320 240" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <defs>
-                            <linearGradient id="natureBg" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stop-color="#365314"/>
-                                <stop offset="50%" stop-color="#4d7c0f"/>
-                                <stop offset="100%" stop-color="#1e293b"/>
-                            </linearGradient>
-                            <linearGradient id="handSkin" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stop-color="#f5c6a5"/>
-                                <stop offset="100%" stop-color="#dfa07a"/>
-                            </linearGradient>
-                            <linearGradient id="realCaseWhite" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stop-color="#ffffff"/>
-                                <stop offset="100%" stop-color="#e2e8f0"/>
-                            </linearGradient>
-                        </defs>
-                        <!-- Розмитий природний фон біля вікна -->
-                        <rect width="320" height="240" fill="url(#natureBg)"/>
-                        <circle cx="70" cy="48" r="55" fill="#bef264" fill-opacity="0.18"/>
-                        <circle cx="255" cy="60" r="65" fill="#fef08a" fill-opacity="0.15"/>
-                        <!-- Листя кімнатної рослини -->
-                        <path d="M20 185 C40 120, 110 115, 130 175 C95 190, 50 200, 20 185 Z" fill="#15803d"/>
-                        <path d="M210 175 C235 120, 295 125, 310 185 C275 195, 235 195, 210 175 Z" fill="#166534"/>
-                        <!-- Пальці руки, що тримають кейс -->
-                        <path d="M55 240 L74 148 C78 132, 98 132, 102 146 L112 195 L222 195 C238 195, 248 182, 244 166 C240 152, 224 150, 216 158 L216 240 Z" fill="url(#handSkin)"/>
-                        <!-- Відкритий кейс Hoco у руці -->
-                        <path d="M96 92 C96 58, 224 58, 224 92 L224 106 H96 Z" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
-                        <ellipse cx="134" cy="84" rx="22" ry="11" fill="#e2e8f0"/>
-                        <ellipse cx="186" cy="84" rx="22" ry="11" fill="#e2e8f0"/>
-                        <!-- Навушники всередині -->
-                        <ellipse cx="126" cy="88" rx="16" ry="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-                        <ellipse cx="111" cy="88" rx="5.5" ry="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
-                        <rect x="125" y="82" width="4" height="9" rx="2" transform="rotate(-25 125 82)" fill="#0f172a"/>
-                        <ellipse cx="194" cy="88" rx="16" ry="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-                        <ellipse cx="209" cy="88" rx="5.5" ry="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
-                        <rect x="191" y="82" width="4" height="9" rx="2" transform="rotate(25 191 82)" fill="#0f172a"/>
-                        <!-- Нижня частина кейса із яскравим зеленим індикатором -->
-                        <rect x="96" y="104" width="128" height="82" rx="26" fill="url(#realCaseWhite)" stroke="#cbd5e1" stroke-width="1.5"/>
-                        <circle cx="160" cy="134" r="8" fill="#4ade80" fill-opacity="0.45"/>
-                        <circle cx="160" cy="134" r="3.5" fill="#22c55e"/>
-                        <!-- Нижні пальці -->
-                        <rect x="115" y="182" width="96" height="22" rx="11" fill="#eab38f"/>
-                        <rect x="122" y="202" width="88" height="22" rx="11" fill="#e0a37c"/>
-                    </svg>
-                `,
-                'hoco-live-box': `
-                    <svg viewBox="0 0 320 240" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <defs>
-                            <linearGradient id="boxNatureBg" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stop-color="#3f6212"/>
-                                <stop offset="55%" stop-color="#65a30d"/>
-                                <stop offset="100%" stop-color="#1e293b"/>
-                            </linearGradient>
-                            <linearGradient id="boxSurface" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stop-color="#f8fafc"/>
-                                <stop offset="100%" stop-color="#cbd5e1"/>
-                            </linearGradient>
-                            <linearGradient id="handBoxSkin" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stop-color="#f5c6a5"/>
-                                <stop offset="100%" stop-color="#d99b76"/>
-                            </linearGradient>
-                        </defs>
-                        <!-- Природний фон -->
-                        <rect width="320" height="240" fill="url(#boxNatureBg)"/>
-                        <circle cx="90" cy="52" r="58" fill="#fef08a" fill-opacity="0.2"/>
-                        <path d="M18 195 C45 130, 120 130, 145 195 Z" fill="#15803d"/>
-                        <path d="M190 195 C225 135, 285 140, 305 195 Z" fill="#166534"/>
-                        <!-- Оригінальна біла коробка hoco. під кутом -->
-                        <g transform="rotate(18 160 115)">
-                            <!-- Нижня тіньова грань коробки -->
-                            <polygon points="56,144 252,144 242,162 66,162" fill="#94a3b8"/>
-                            <!-- Лицьова грань коробки -->
-                            <rect x="56" y="72" width="196" height="72" rx="4" fill="url(#boxSurface)" stroke="#e2e8f0" stroke-width="1.5"/>
-                            <!-- Логотип hoco. по центру -->
-                            <text x="142" y="115" text-anchor="middle" fill="#64748b" font-family="Montserrat, sans-serif" font-weight="800" font-size="22" letter-spacing="0.5">hoco.</text>
-                            <!-- Ілюстрація нижньої частини кейса з портом зарядки справа -->
-                            <rect x="206" y="84" width="24" height="48" rx="12" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.2"/>
-                            <rect x="216" y="102" width="4" height="12" rx="2" fill="#475569"/>
-                            <circle cx="218" cy="94" r="1.5" fill="#64748b"/>
-                            <circle cx="218" cy="122" r="1.5" fill="#64748b"/>
-                            <!-- Звукові хвилі навколо кейса -->
-                            <path d="M201 101 C198 105, 198 111, 201 115" stroke="#94a3b8" stroke-width="1.2" stroke-linecap="round"/>
-                            <path d="M235 101 C238 105, 238 111, 235 115" stroke="#94a3b8" stroke-width="1.2" stroke-linecap="round"/>
-                        </g>
-                        <!-- Пальці руки, які тримають коробку -->
-                        <path d="M225 76 C246 72, 268 88, 266 112 L258 240 L185 240 L195 162 C180 156, 178 140, 194 138 L226 142 Z" fill="url(#handBoxSkin)"/>
+                        <rect width="240" height="180" fill="#0b0f17"/>
+                        <circle cx="120" cy="90" r="76" fill="#0099ff" fill-opacity="0.14"/>
+                        <!-- Компактний зарядний кейс Hoco Air Pro 2 -->
+                        <rect x="66" y="56" width="108" height="88" rx="24" fill="url(#hocoCase)" stroke="#38bdf8" stroke-width="2"/>
+                        <path d="M66 84 H174" stroke="#38bdf8" stroke-opacity="0.5" stroke-width="1.5"/>
+                        <!-- Світлодіодний індикатор -->
+                        <circle cx="120" cy="103" r="4" fill="#38bdf8"/>
+                        <text x="120" y="128" text-anchor="middle" fill="#cbd5e1" font-family="Montserrat, sans-serif" font-weight="800" font-size="11">HOCO</text>
+                        <!-- Два TWS-навушники -->
+                        <rect x="84" y="34" width="22" height="36" rx="11" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5"/>
+                        <ellipse cx="83" cy="47" rx="5" ry="7" fill="#38bdf8"/>
+                        <rect x="134" y="34" width="22" height="36" rx="11" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5"/>
+                        <ellipse cx="157" cy="47" rx="5" ry="7" fill="#38bdf8"/>
+                        <text x="120" y="164" text-anchor="middle" fill="#38bdf8" font-family="Inter, sans-serif" font-weight="700" font-size="10" letter-spacing="1.5">ANC • СЕНСОРНЕ КЕРУВАННЯ</text>
                     </svg>
                 `,
                 'airpods-pro-2': `
@@ -981,35 +842,37 @@
                 categoryName: 'Навушники',
                 brand: 'Hoco',
                 title: 'Hoco Air Pro 2 з шумозаглушенням',
-                price: 1190,
-                oldPrice: 1490,
+                price: 799,
+                oldPrice: 1190,
                 badge: 'Хіт',
                 badgeType: 'hit',
                 rating: 4.9,
                 reviewsCount: 94,
                 colors: ['Білий', 'Чорний'],
                 visualType: 'hoco-air-pro-2',
+                mainImage: 'https://drive.google.com/thumbnail?id=1qlGvzgbwX7xWGMN4C9UvOfizlg29YFVB&sz=w1000',
+                verticalFit: true,
                 gallery: [
                     {
-                        visualType: 'hoco-air-pro-2',
-                        label: 'Студійне фото Hoco Air Pro 2'
+                        src: 'https://drive.google.com/thumbnail?id=1qlGvzgbwX7xWGMN4C9UvOfizlg29YFVB&sz=w1000',
+                        label: 'фото1'
                     },
                     {
-                        visualType: 'hoco-live-case',
-                        label: 'Живе фото: відкритий кейс із зеленим індикатором'
+                        src: 'https://drive.google.com/thumbnail?id=1W5_lYHqieIr3FCFUZz4s8vl4FObbx3-E&sz=w1000',
+                        label: 'фото2'
                     },
                     {
-                        visualType: 'hoco-live-box',
-                        label: 'Живе фото: оригінальна коробка hoco.'
+                        src: 'https://drive.google.com/thumbnail?id=1a7U12rCav2DgY0bnm2xlcBOzpnNnTK-v&sz=w1000',
+                        label: 'фото3'
                     }
                 ],
                 shortSpecs: 'Активне шумозаглушення ANC • Прозорий режим • Сенсорне керування • Зарядний кейс з індикатором',
-                description: 'Бездротові TWS-навушники Hoco Air Pro 2 з активним шумозаглушенням (ANC) та режимом прозорості. Оснащені чутливим сенсорним керуванням, ергономічними силіконовими амбушурами та компактним зарядним кейсом з індикатором рівня заряду.',
+                description: 'Той самий улюблений ергономічний дизайн, крутий чистий звук та активне шумозаглушення за доступною ціною! Ідеальний вибір на кожен день для музики, дзвінків та перегляду фільмів',
                 specs: {
-                    'Тип підключення': 'Бездротові TWS (Bluetooth 5.3)',
+                    'Тип підключення': 'Бездротові TWS (Bluetooth 5.4)',
                     'Шумозаглушення': 'Активне (ANC) + прозорий режим',
                     'Керування': 'Сенсорне (музика, дзвінки, режими ANC)',
-                    'Автономність': 'До 5 год (до 24 год із зарядним кейсом)',
+                    'Автономність': 'До 4 год ',
                     'Зарядний кейс': 'З LED-індикатором рівня заряду',
                     'Гарантія': '12 місяців'
                 }
@@ -1018,24 +881,37 @@
                 id: 'hp-airpods-pro-2',
                 category: 'headphones',
                 categoryName: 'Навушники',
-                brand: 'Apple',
+                brand: ' ',
                 title: 'AirPods Pro 2 (з робочим шумозаглушенням)',
-                price: 2490,
-                oldPrice: 2990,
+                price: 790,
+                oldPrice: 990,
                 badge: 'Хіт',
                 badgeType: 'hit',
                 rating: 5.0,
                 reviewsCount: 142,
                 colors: ['Білий'],
                 visualType: 'airpods-pro-2',
+                mainImage: 'https://drive.google.com/thumbnail?id=11MsbKoVEfRaSf5NixY26elNvjt8QkR8d&sz=w1000',
+                verticalFit: true,
+                gallery: [
+                    {
+                        type: 'image',
+                        src: 'https://drive.google.com/thumbnail?id=11MsbKoVEfRaSf5NixY26elNvjt8QkR8d&sz=w1000',
+                        label: 'Фото 1'
+                    },
+                    {
+                        type: 'image',
+                        src: 'https://drive.google.com/thumbnail?id=12Jz06LGOCW5DPj3vQqO8EFaGLrN67aiN&sz=w1000',
+                        label: 'Фото 2'
+                    }
+                ],
                 shortSpecs: 'Робоче активне шумозаглушення ANC • Режим прозорості • Кейс MagSafe з динаміком • Сенсор гучності',
-                description: 'Топова версія AirPods Pro 2 з повноцінним робочим активним шумозаглушенням (ANC) та режимом прозорості. Підтримує сенсорне регулювання гучності на ніжці, анімацію підключення, просторове аудіо та зарядний кейс MagSafe із динаміком і отвором для шнурка.',
+                description: 'Найкраща якість на ринку, яка дійсно вартує своїх грошей!',
                 specs: {
-                    'Шумозаглушення': 'Робоче активне (ANC) + прозорий режим',
-                    'Керування': 'Сенсорне регулювання гучності на ніжці',
-                    'Зарядний кейс': 'MagSafe з динаміком та індикатором',
+                    'Шумозаглушення': 'Дійсне шумозаглушення та режим прозорості',
+                    'Керування': 'Сенсорне керування гучністю прямо з навушника',
                     'Автономність': 'До 6 год (до 30 год із кейсом)',
-                    'Комплектація': 'Навушники, кейс, 4 пари амбушур, кабель',
+                    'Комплектація': 'кабель Type-C, змінні амбушюри, документація',
                     'Гарантія': '12 місяців'
                 }
             },
@@ -1043,23 +919,41 @@
                 id: 'hp-airpods-4-anc',
                 category: 'headphones',
                 categoryName: 'Навушники',
-                brand: 'Apple',
+                brand: ' ',
                 title: 'AirPods 4 (ANC)',
-                price: 2290,
-                oldPrice: 2690,
+                price: 1240,
+                oldPrice: 1340,
                 badge: 'Новинка',
                 badgeType: 'new',
                 rating: 4.9,
                 reviewsCount: 82,
                 colors: ['Білий'],
                 visualType: 'airpods-4-anc',
-                shortSpecs: 'Оновлений ергономічний дизайн без амбушур • Активне шумозаглушення ANC • Адаптивний еквалайзер • Кейс USB-C',
-                description: 'Нове покоління вкладишів AirPods 4 (ANC) в оновленому анатомічному корпусі без силіконових амбушур, але з ефективним активним шумозаглушенням ANC, адаптивним еквалайзером та ультракомпактним зарядним кейсом USB-C.',
+                mainImage: 'https://drive.google.com/thumbnail?id=1wbW4fFtOlljJSV4hmfS9dLX7dU6bmuJn&sz=w1000',
+                verticalFit: true,
+                gallery: [
+                    {
+                        type: 'image',
+                        src: 'https://drive.google.com/thumbnail?id=1wbW4fFtOlljJSV4hmfS9dLX7dU6bmuJn&sz=w1000',
+                        label: 'Фото 1'
+                    },
+                    {
+                        type: 'image',
+                        src: 'https://drive.google.com/thumbnail?id=1NQjs5lF0SUugfQUNvEZIs9oS869mYk_I&sz=w1000',
+                        label: 'Фото 2'
+                    },
+                    {
+                        type: 'video',
+                        src: 'https://drive.google.com/file/d/1GsiPpOE6fjyuDkzFpl17XfxbigWzNFuv/preview',
+                        label: 'Відеоогляд'
+                    }
+                ],
+                shortSpecs: 'Швидке підключення до iPhone • Сенсорне керування • Компактний кейс • Чіткий мікрофон для дзвінків',
+                description: 'Нові AirPods 4 з активним шумопоглинанням. Чистий, глибокий звук та потужні баси. Шумопоглинання реально прибирає зайвий шум — можна насолоджуватись музикою навіть на вулиці.',
                 specs: {
                     'Форм-фактор': 'Ергономічні вкладиші без амбушур',
                     'Шумозаглушення': 'Активне шумозаглушення (ANC)',
                     'Звук': 'Адаптивний еквалайзер та глибокий бас',
-                    'Зарядний кейс': 'Ультракомпактний кейс USB-C',
                     'Автономність': 'До 5 год (до 30 год із кейсом)',
                     'Гарантія': '12 місяців'
                 }
@@ -1070,47 +964,103 @@
                 categoryName: 'Навушники',
                 brand: 'Universal Audio',
                 title: 'Бездротові Навушники',
-                price: 1490,
-                oldPrice: 1850,
+                price: 590,
+                oldPrice: 690,
                 badge: 'Акція',
                 badgeType: 'sale',
                 rating: 4.8,
                 reviewsCount: 115,
                 colors: ['Чорний', 'Сріблястий', 'Синій'],
                 visualType: 'wireless-headphones',
-                shortSpecs: 'Повнорозмірні з м’якими амбушурами • Глибокі баси • Bluetooth 5.3 • Автономність до 30 годин',
-                description: 'Універсальні повнорозмірні бездротові навушники з м’якими амбушурами з екошкіри, потужними 40-мм динаміками з глибокими басами, стабільним з’єднанням Bluetooth 5.3 та автономністю до 30 годин безперервного прослуховування.',
+                mainImage: 'https://drive.google.com/thumbnail?id=1tfLnwFpe8dB3tX0sa9Co0RGz3nvo-5O3&sz=w1000',
+                verticalFit: true,
+                gallery: [
+                    {
+                        type: 'image',
+                        src: 'https://drive.google.com/thumbnail?id=1tfLnwFpe8dB3tX0sa9Co0RGz3nvo-5O3&sz=w1000',
+                        label: 'Фото 1'
+                    },
+                    {
+                        type: 'image',
+                        src: 'https://drive.google.com/thumbnail?id=1LDDnur8vHC08Jxzht5IPPyaVGTzCKBZU&sz=w1000',
+                        label: 'Фото 2'
+                    },
+                    {
+                        type: 'image',
+                        src: 'https://drive.google.com/thumbnail?id=1IN8Iy0-TafxLKYgUsBP3vkwjIl6xuQB5&sz=w1000',
+                        label: 'Фото 3'
+                    }
+                ],
+                shortSpecs: 'Цифрове покращення аудіозвуку • Глибокі баси • Bluetooth 6.0 • Автономність до 40 годин',
+                description: 'Універсальні повнорозмірні бездротові навушники з м’якими амбушурами з екошкіри, потужними динаміками з глибокими басами, стабільним з’єднанням Bluetooth 6.0 та автономністю до 40 годин безперервного прослуховування.',
                 specs: {
-                    'Тип конструкції': 'Повнорозмірні накладні',
-                    'Амбушури': 'М’які з ефектом пам’яті',
-                    'Підключення': 'Bluetooth 5.3 + роз’єм AUX 3.5 мм',
-                    'Автономність': 'До 30 годин роботи',
+                    'Підключення': 'Bluetooth V6.0',
+                    'Радіус дії': 'до 10 метрів',
+                    'Час зарядки навушників': 'близко 1 години',
+                    'Автономність': 'До 40 годин роботи',
                     'Вбудований мікрофон': 'Так, для комфортних дзвінків',
-                    'Гарантія': '12 місяців'
+                    'Комплектація': 'Навушники, зарядний кейс, кабель для зарядки'
                 }
             },
-
-            // --- РОЗДІЛ 2: ПАВЕРБАНКИ (6 моделей) ---
+            // --- РОЗДІЛ 2: ПАВЕРБАНКИ (2 моделі) ---
             {
                 id: 'pb-1',
                 category: 'powerbanks',
                 categoryName: 'Павербанки',
-                brand: 'Baseus',
-                title: 'Baseus Bipow Digital Display 20000mAh 20W',
-                price: 1599,
-                oldPrice: 1899,
+                brand: 'Budi',
+                title: 'Power Bank Budi 22.5W 10000 mAh',
+                price: 1149,
+                oldPrice: 1499,
                 badge: 'Хіт',
                 badgeType: 'hit',
                 rating: 4.9,
                 reviewsCount: 164,
-                colors: ['Чорний', 'Білий'],
+                colors: ['Чорний'],
                 visualType: 'baseus-bipow',
-                shortSpecs: '20000 мАг • Швидка зарядка PD 20W / QC 3.0 • Цифровий LED-дисплей • 3 вихідних порти',
-                description: 'Надійний та стильний павербанк Baseus Bipow ємністю 20 000 мАг із цифровим дисплеєм, що показує точний залишок заряду у відсотках. Підтримує швидку зарядку Power Delivery 20W для iPhone та Quick Charge 3.0 для Android.',
+                mainImage: 'https://drive.google.com/thumbnail?id=1v5EaCx_sNAtpgFELkPMrXzxRmluM37NQ&sz=w1000',
+                verticalFit: true,
+                gallery: [
+                    {
+                        type: 'image',
+                        src: 'https://drive.google.com/thumbnail?id=1v5EaCx_sNAtpgFELkPMrXzxRmluM37NQ&sz=w1000',
+                        label: 'Фото 1'
+                    },
+                    {
+                        type: 'image',
+                        src: 'https://drive.google.com/thumbnail?id=1bYNKbxBwhkb6EuWYIMlypnYgbMAlrzA7&sz=w1000',
+                        label: 'Фото 2'
+                    },
+                    {
+                        type: 'image',
+                        src: 'https://drive.google.com/thumbnail?id=1jnFl4RP6n1dC0M7jxsegJ8tEJbhp7HJ-&sz=w1000',
+                        label: 'Фото 3'
+                    },
+                    {
+                        type: 'image',
+                        src: 'https://drive.google.com/thumbnail?id=1g_Xu7bpuS4Hg7ASdXdg-stJFivYpqoFv&sz=w1000',
+                        label: 'Фото 4'
+                    },
+                    {
+                        type: 'image',
+                        src: 'https://drive.google.com/thumbnail?id=1MnkR-CE6en9t3HW0sBw4NZE-CtMQLPTG&sz=w1000',
+                        label: 'Фото 5'
+                    },
+                    {
+                        type: 'image',
+                        src: 'https://drive.google.com/thumbnail?id=1LfdBikdR2WWQP1cKzR6HaQ4bRT74woRU&sz=w1000',
+                        label: 'Фото 6'
+                    },
+                    {
+                        type: 'image',
+                        src: 'https://drive.google.com/thumbnail?id=11NoJx5qXhdsD4NEvzacmfGmkps3XBQy0&sz=w1000',
+                        label: 'Фото 7'
+                    }
+                ],
+                shortSpecs: '10000 мАг • Швидка зарядка • Вбудовані кабелі (Lightning + Type-C) ',
+                description: 'Надійний та стильний павербанк Budi ємністю 10 000 мАг із цифровим дисплеєм, що показує точний залишок заряду у відсотках.' ,
                 specs: {
-                    'Ємність акумулятора': '20 000 мАг (74 Вт·год)',
-                    'Максимальна потужність': '20W Power Delivery / QC 3.0',
-                    'Порти': '2× USB-A, 1× USB-C (вхід/вихід), 1× Micro-USB',
+                    'Ємність акумулятора': '10 000 мАг ',
+                    'Максимальна потужність': '22,5W Fast Charging / PD / QC',
                     'Дисплей': 'Цифровий світлодіодний індикатор (%)',
                     'Гарантія': '12 місяців'
                 }
@@ -1119,9 +1069,9 @@
                 id: 'pb-2',
                 category: 'powerbanks',
                 categoryName: 'Павербанки',
-                brand: 'Xiaomi',
-                title: 'Xiaomi Mi Power Bank 3 Ultra Compact 10000mAh',
-                price: 1199,
+                brand: 'Toroup',
+                title: 'Toroup TB-N14L (20000 mAh) 4-in-1',
+                price: 1249,
                 oldPrice: 1399,
                 badge: 'Хіт',
                 badgeType: 'hit',
@@ -1129,110 +1079,48 @@
                 reviewsCount: 138,
                 colors: ['Чорний'],
                 visualType: 'xiaomi-compact',
-                shortSpecs: '10000 мАг • Кишеньковий формат (200 г) • Швидка зарядка 22.5W • Одночасна зарядка 3 пристроїв',
-                description: 'Ультракомпактний зовнішній акумулятор Xiaomi, який легко поміщається у кишеню джинсів або невелику сумку. Незважаючи на мініатюрні розміри, підтримує швидку зарядку потужністю до 22.5W.',
-                specs: {
-                    'Ємність': '10 000 мАг (37 Вт·год)',
-                    'Вихідна потужність': 'До 22.5W (USB-C та USB-A)',
-                    'Вага': 'Всього 200 г',
-                    'Особливості': 'Режим слабкого струму для навушників і годинників',
-                    'Гарантія': '12 місяців'
-                }
-            },
-            {
-                id: 'pb-3',
-                category: 'powerbanks',
-                categoryName: 'Павербанки',
-                brand: 'Anker',
-                title: 'Anker PowerCore Essential 20000 PD',
-                price: 2399,
-                oldPrice: 2799,
-                badge: 'Хіт',
-                badgeType: 'hit',
-                rating: 5.0,
-                reviewsCount: 109,
-                colors: ['Чорний'],
-                visualType: 'anker-essential',
-                shortSpecs: '20000 мАг • Технологія PowerIQ 2.0 + 20W USB-C PD • Текстурований корпус • Захист MultiProtect',
-                description: 'Еталон надійності від світового лідера Anker. Ємність 20 000 мАг забезпечує до 4–5 повних зарядок сучасного смартфона, а система безпеки MultiProtect захищає гаджети від перегріву та стрибків напруги.',
+                mainImage: 'https://drive.google.com/thumbnail?id=1pKbOl9uwVlbEO3beqREbWqdSCKX1fz27&sz=w1000',
+                verticalFit: true,
+                gallery: [
+                    {
+                        type: 'image',
+                        src: 'https://drive.google.com/thumbnail?id=1pKbOl9uwVlbEO3beqREbWqdSCKX1fz27&sz=w1000',
+                        label: 'Фото 1'
+                    },
+                    {
+                        type: 'image',
+                        src: 'https://drive.google.com/thumbnail?id=1JVh3TmA4MaXkBLScxmdv2zj04xA-yxid&sz=w1000',
+                        label: 'Фото 2'
+                    },
+                    {
+                        type: 'image',
+                        src: 'https://drive.google.com/thumbnail?id=1LVM65YOQIXoaWw2UAqHORFBjwKAudD9n&sz=w1000',
+                        label: 'Фото 3'
+                    },
+                    {
+                        type: 'image',
+                        src: 'https://drive.google.com/thumbnail?id=19NBA6h8qWdhC6nZ2Kf7pokyXWUcyYMZT&sz=w1000',
+                        label: 'Фото 4'
+                    },
+                    {
+                        type: 'image',
+                        src: 'https://drive.google.com/thumbnail?id=15zZqWn36L3ePSa0k730fYHzxLmuRMTp2&sz=w1000',
+                        label: 'Фото 5'
+                    },
+                    {
+                        type: 'image',
+                        src: 'https://drive.google.com/thumbnail?id=1z0oib8E2j33uBvSXoigmDFBJ064j_dsu&sz=w1000',
+                        label: 'Фото 6'
+                    }
+                ],
+                shortSpecs: '20000 мАг •  Вихідна сила струму 2.4A • Одночасна зарядка 4 пристроїв',
+                description: 'Надійний та потужний павербанк із вбудованими кабелями та зручним дисплеєм. Ідеальний варіант на кожен день та для блекаутів.',
                 specs: {
                     'Ємність': '20 000 мАг',
-                    'Максимальна потужність': '20W USB-C Power Delivery',
-                    'Порти': '1× USB-C (20W), 1× USB-A (PowerIQ 18W)',
-                    'Покриття корпусу': 'Матовий текстурований корпус проти подряпин',
-                    'Гарантія': '18 місяців'
-                }
-            },
-            {
-                id: 'pb-4',
-                category: 'powerbanks',
-                categoryName: 'Павербанки',
-                brand: 'Hoco',
-                title: 'Hoco J101A Astute 20000mAh 22.5W',
-                price: 1099,
-                oldPrice: 1299,
-                badge: 'Акція',
-                badgeType: 'sale',
-                rating: 4.8,
-                reviewsCount: 151,
-                colors: ['Чорний', 'Білий'],
-                visualType: 'hoco-astute',
-                shortSpecs: '20000 мАг • Швидка зарядка 22.5W / PD 20W • LED-індикатор заряду • Вогнестійкий корпус',
-                description: 'Практичний та доступний павербанк Hoco J101A Astute із підтримкою протоколів швидкої зарядки PD 20W, QC 3.0 та Huawei SuperCharge 22.5W. Оснащений чітким LED-дисплеєм рівня заряду.',
-                specs: {
-                    'Ємність': '20 000 мАг (74 Вт·год)',
-                    'Вихідна потужність': '22.5W (USB-A) / 20W (USB-C PD)',
-                    'Роз’єми': '2× USB-A, 1× USB-C, 1× Micro-USB',
-                    'Матеріал': 'Вогнестійкий ABS + PC пластик',
-                    'Гарантія': '12 місяців'
-                }
-            },
-            {
-                id: 'pb-5',
-                category: 'powerbanks',
-                categoryName: 'Павербанки',
-                brand: 'Baseus',
-                title: 'Baseus Adaman Metal Digital Display 20000mAh 65W',
-                price: 2799,
-                oldPrice: 3299,
-                badge: 'Новинка',
-                badgeType: 'new',
-                rating: 5.0,
-                reviewsCount: 87,
-                colors: ['Чорний металік'],
-                visualType: 'baseus-adaman',
-                shortSpecs: '20000 мАг • Потужність 65W для ноутбуків та смартфонів • Металевий корпус • Круглий LED-екран',
-                description: 'Преміальний павербанк у суцільнометалевому корпусі з високою потужністю 65W, що дозволяє заряджати не лише смартфони, а й MacBook Air, ультрабуки та планшети. Оснащений фірмовим круглим дисплеєм.',
-                specs: {
-                    'Ємність': '20 000 мАг (74 Вт·год)',
-                    'Максимальна потужність': '65W Power Delivery (USB-C)',
-                    'Інтерфейси': '2× USB-A, 1× USB-C (65W), 1× Micro-USB',
-                    'Корпус': 'Анодований метал',
-                    'Гарантія': '12 місяців'
-                }
-            },
-            {
-                id: 'pb-6',
-                category: 'powerbanks',
-                categoryName: 'Павербанки',
-                brand: 'Apple',
-                title: 'Apple MagSafe Battery Pack',
-                price: 4299,
-                oldPrice: null,
-                badge: 'Новинка',
-                badgeType: 'new',
-                rating: 4.8,
-                reviewsCount: 74,
-                colors: ['Білий'],
-                visualType: 'apple-magsafe',
-                shortSpecs: 'Компактний бездротовий • Надійна фіксація MagSafe на iPhone • Відображення заряду в iOS',
-                description: 'Компактний бездротовий магнітний акумулятор Apple MagSafe Battery Pack, який миттєво фіксується на задній панелі iPhone (серій 12–16) без дротів і відображає точний відсоток заряду у віджеті iOS.',
-                specs: {
-                    'Сумісність': 'iPhone 12 / 13 / 14 / 15 / 16 (усі моделі)',
-                    'Кріплення': 'Вбудовані магніти MagSafe',
-                    'Тип зарядки': 'Бездротова магнітна + порт Lightning',
-                    'Інтеграція': 'Віджет елементів живлення в iOS',
-                    'Гарантія': '12 місяців'
+                    'Вихідна сила струму': '2.4А',
+                    'Вага': 'Всього 200 г',
+                    'Особливості': 'LED-дисплей з індикацією заряду (25%, 50%, 75%, 100%)',
+                    'Безпека': 'Захист від перегріву, короткого замикання та стрибків напруги'
                 }
             }
         ];
@@ -1240,47 +1128,45 @@
         // =========================================================================
         // 3. СТАН ДОДАТКУ (Навігація між сторінками, Кошик, Обране)
         // =========================================================================
-        let state = {
+        let savedCart = [];
+        let savedWishlist = [];
+        try {
+            savedCart = JSON.parse(localStorage.getItem('basharimov_cart') || '[]');
+            savedWishlist = JSON.parse(localStorage.getItem('basharimov_wishlist') || '[]');
+        } catch (e) {
+            savedCart = [];
+            savedWishlist = [];
+        }
+
+        const state = {
             currentPage: 'home', // 'home' | 'headphones' | 'powerbanks'
-            cart: JSON.parse(localStorage.getItem('basharimov_cart_v2')) || [],
-            wishlist: JSON.parse(localStorage.getItem('basharimov_wishlist_v2')) || [],
-            cartStep: 'items',
+            cart: savedCart,
+            wishlist: savedWishlist,
+            cartStep: 'items', // 'items' | 'checkout' | 'success'
             lastOrderNumber: null
         };
 
-        function formatPrice(price) {
-            return price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₴';
+        function saveStorage() {
+            try {
+                localStorage.setItem('basharimov_cart', JSON.stringify(state.cart));
+                localStorage.setItem('basharimov_wishlist', JSON.stringify(state.wishlist));
+            } catch (e) {
+                // Ігноруємо помилки localStorage у приватному режимі
+            }
         }
 
-        function saveStorage() {
-            localStorage.setItem('basharimov_cart_v2', JSON.stringify(state.cart));
-            localStorage.setItem('basharimov_wishlist_v2', JSON.stringify(state.wishlist));
+        function formatPrice(num) {
+            return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₴';
         }
 
         // =========================================================================
-        // 4. ПЕРЕМИКАННЯ СТОРІНОК (Головна <-> Сторінка Навушників / Павербанків)
+        // 4. ПЕРЕМИКАННЯ МІЖ ГОЛОВНОЮ СТОРІНКОЮ ТА РОЗДІЛАМИ КАТАЛОГУ
         // =========================================================================
         function navigateTo(page) {
             state.currentPage = page;
 
             const homeView = document.getElementById('home-page-view');
             const categoryView = document.getElementById('category-page-view');
-
-            // Оновлення активного стану кнопок у шапці сайту
-            document.querySelectorAll('.nav-link-btn').forEach(btn => {
-                const isTarget = btn.dataset.nav === page;
-                if (btn.classList.contains('flex-1')) {
-                    // Мобільна кнопка
-                    btn.className = isTarget
-                        ? 'nav-link-btn flex-1 py-2 px-3 rounded-xl text-xs font-bold transition-all bg-brand-blue text-white text-center shadow-neon-sm'
-                        : 'nav-link-btn flex-1 py-2 px-3 rounded-xl text-xs font-bold transition-all bg-slate-900 text-slate-300 border border-slate-800 text-center';
-                } else {
-                    // Десктопна кнопка
-                    btn.className = isTarget
-                        ? 'nav-link-btn px-4 py-2 rounded-xl text-sm font-bold transition-all bg-brand-blue text-white shadow-neon-sm flex items-center gap-2'
-                        : 'nav-link-btn px-4 py-2 rounded-xl text-sm font-bold transition-all text-slate-300 hover:text-white hover:bg-slate-800 flex items-center gap-2';
-                }
-            });
 
             if (page === 'home') {
                 homeView.classList.remove('hidden');
@@ -1291,17 +1177,82 @@
                 renderCategoryPage(page);
             }
 
+            // Оновлення активних кнопок у верхньому та мобільному меню
+            document.querySelectorAll('.nav-link-btn').forEach(btn => {
+                const target = btn.getAttribute('data-nav');
+                const isCatalogActive = target === 'catalog' && (page === 'headphones' || page === 'powerbanks');
+                if (btn.closest('#mobile-menu')) {
+                    if (target === page) {
+                        btn.classList.add('bg-sky-500/15', 'text-sky-400', 'font-semibold');
+                        btn.classList.remove('text-slate-200');
+                    } else {
+                        btn.classList.remove('bg-sky-500/15', 'text-sky-400', 'font-semibold');
+                        btn.classList.add('text-slate-200');
+                    }
+                } else {
+                    if (target === page || isCatalogActive) {
+                        btn.classList.add('text-white', 'font-semibold', "after:content-['']", 'after:absolute', 'after:-bottom-1', 'after:left-0', 'after:w-full', 'after:h-[2px]', 'after:bg-sky-400', 'after:rounded-full');
+                        btn.classList.remove('text-slate-300');
+                    } else {
+                        btn.classList.remove('text-white', 'font-semibold', "after:content-['']", 'after:absolute', 'after:-bottom-1', 'after:left-0', 'after:w-full', 'after:h-[2px]', 'after:bg-sky-400', 'after:rounded-full');
+                        btn.classList.add('text-slate-300');
+                    }
+                }
+            });
+
             window.scrollTo({ top: 0, behavior: 'smooth' });
             lucide.createIcons();
         }
 
-        // Рендеринг окремої сторінки вибраного розділу (без фільтрів)
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            if (menu) menu.classList.toggle('hidden');
+        }
+
+        function toggleSearchModal() {
+            const modal = document.getElementById('search-modal');
+            if (!modal) return;
+            modal.classList.toggle('hidden');
+            if (!modal.classList.contains('hidden')) {
+                const input = document.getElementById('global-search-input');
+                input.value = '';
+                handleGlobalSearch();
+                setTimeout(() => input.focus(), 50);
+            }
+        }
+
+        function handleGlobalSearch() {
+            const input = document.getElementById('global-search-input');
+            const resultsBox = document.getElementById('global-search-results');
+            if (!input || !resultsBox) return;
+
+            const q = input.value.trim().toLowerCase();
+            const matches = q
+                ? PRODUCTS.filter(p => p.title.toLowerCase().includes(q) || p.categoryName.toLowerCase().includes(q) || p.brand.toLowerCase().includes(q))
+                : PRODUCTS;
+
+            if (matches.length === 0) {
+                resultsBox.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">За запитом «${input.value}» нічого не знайдено</p>`;
+                return;
+            }
+
+            resultsBox.innerHTML = matches.map(p => `
+                <button type="button" onclick="toggleSearchModal(); openProductModal('${p.id}');" class="w-full text-left flex items-center justify-between gap-3 p-2.5 rounded-xl bg-slate-900/90 hover:bg-sky-500/20 border border-slate-800 hover:border-sky-400/50 transition-all">
+                    <div class="min-w-0">
+                        <div class="text-[11px] text-sky-400 font-semibold">${p.categoryName}</div>
+                        <div class="text-sm font-bold text-white truncate">${p.title}</div>
+                    </div>
+                    <div class="text-sm font-extrabold text-white shrink-0">${formatPrice(p.price)}</div>
+                </button>
+            `).join('');
+        }
+
         function renderCategoryPage(categoryKey) {
             const isHeadphones = categoryKey === 'headphones';
             const categoryTitle = isHeadphones ? 'Навушники' : 'Павербанки';
             const categorySubtitle = isHeadphones
                 ? 'Добірка актуальних бездротових моделей: Hoco Air Pro 2 з шумозаглушенням, AirPods Pro 2 (з робочим шумозаглушенням), AirPods 4 (ANC) та повнорозмірні Бездротові Навушники.'
-                : 'Надійні зовнішні акумулятори з LED-дисплеями та швидкою зарядкою: Baseus Bipow 20W, Xiaomi Ultra Compact, Anker PowerCore, Hoco J101A, Baseus Adaman 65W та Apple MagSafe.';
+                : 'Надійні зовнішні акумулятори з LED-дисплеями та швидкою зарядкою: Power Bank Budi 22.5W 10000 mAh та Toroup TB-N14L (20000 mAh) 4-in-1.';
 
             document.getElementById('breadcrumb-current').textContent = categoryTitle;
             document.getElementById('category-page-badge').textContent = isHeadphones ? 'Розділ 01 • Аудіотехніка' : 'Розділ 02 • Автономне живлення';
@@ -1352,16 +1303,23 @@
                         </div>
 
                         <!-- Фото або кастомна SVG/CSS візуалізація товару -->
-                        <div onclick="openProductModal('${product.id}')" class="cursor-pointer relative h-52 bg-brand-navy overflow-hidden flex items-center justify-center group-hover:brightness-105 transition-all">
-                            <div class="w-full h-full group-hover:scale-105 transition-transform duration-500">
-                                ${getProductIllustration(product.visualType)}
-                            </div>
-                            ${product.gallery && product.gallery.length > 1 ? `
-                                <span class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-lg bg-brand-dark/85 backdrop-blur-sm border border-slate-700/80 text-[11px] font-bold text-slate-200 flex items-center gap-1">
-                                    <i data-lucide="images" class="w-3.5 h-3.5 text-brand-blue"></i>
-                                    <span>${product.gallery.length} фото</span>
-                                </span>
-                            ` : ''}
+                        <div onclick="openProductModal('${product.id}')" class="cursor-pointer relative ${product.verticalFit ? 'h-80 p-3 bg-white border-b border-slate-100' : 'h-52 bg-brand-navy'} overflow-hidden flex items-center justify-center group-hover:brightness-105 transition-all">
+                            ${product.mainImage ? `
+                                <img src="${product.mainImage}" alt="${product.title}" class="w-full h-full ${product.verticalFit ? 'object-contain' : 'object-cover object-center'} group-hover:scale-105 transition-transform duration-500" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                                <div class="hidden w-full h-full group-hover:scale-105 transition-transform duration-500">
+                                    ${getProductIllustration(product.visualType)}
+                                </div>
+                                ${product.gallery && product.gallery.length > 1 ? `
+                                    <span class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-lg bg-brand-dark/85 backdrop-blur-sm border border-slate-700/80 text-[11px] font-bold text-slate-200 flex items-center gap-1">
+                                        <i data-lucide="images" class="w-3.5 h-3.5 text-brand-blue"></i>
+                                        <span>${product.gallery.length} фото</span>
+                                    </span>
+                                ` : ''}
+                            ` : `
+                                <div class="w-full h-full group-hover:scale-105 transition-transform duration-500">
+                                    ${getProductIllustration(product.visualType)}
+                                </div>
+                            `}
                         </div>
 
                         <!-- Контент картки -->
@@ -1429,17 +1387,37 @@
             if (!activeModalProduct || !activeModalProduct.gallery) return;
             const total = activeModalProduct.gallery.length;
             currentGalleryIndex = (index + total) % total;
-            const currentPhoto = activeModalProduct.gallery[currentGalleryIndex];
+            const currentMedia = activeModalProduct.gallery[currentGalleryIndex];
+            const isVideo = currentMedia.type === 'video';
 
-            const stageEl = document.getElementById('modal-main-stage');
+            const mainImgEl = document.getElementById('modal-main-photo');
+            const mainVideoEl = document.getElementById('modal-main-video');
+            const zoomBtnEl = document.getElementById('modal-zoom-btn');
             const captionEl = document.getElementById('modal-photo-caption');
             const counterEl = document.getElementById('modal-photo-counter');
 
-            if (stageEl) {
-                stageEl.innerHTML = getProductIllustration(currentPhoto.visualType);
+            if (mainImgEl && mainVideoEl) {
+                if (isVideo) {
+                    mainImgEl.classList.add('hidden');
+                    mainVideoEl.classList.remove('hidden');
+                    mainVideoEl.src = currentMedia.src;
+                } else {
+                    mainVideoEl.classList.add('hidden');
+                    mainVideoEl.src = '';
+                    mainImgEl.classList.remove('hidden');
+                    mainImgEl.src = currentMedia.src;
+                    mainImgEl.alt = currentMedia.label;
+                }
+            }
+            if (zoomBtnEl) {
+                if (isVideo) {
+                    zoomBtnEl.classList.add('hidden');
+                } else {
+                    zoomBtnEl.classList.remove('hidden');
+                }
             }
             if (captionEl) {
-                captionEl.textContent = currentPhoto.label;
+                captionEl.textContent = currentMedia.label;
             }
             if (counterEl) {
                 counterEl.textContent = `${currentGalleryIndex + 1} / ${total}`;
@@ -1447,21 +1425,31 @@
 
             document.querySelectorAll('.modal-thumb-btn').forEach((btn, idx) => {
                 if (idx === currentGalleryIndex) {
-                    btn.className = 'modal-thumb-btn group relative rounded-xl overflow-hidden border-2 border-brand-blue ring-2 ring-brand-blue/30 bg-brand-navy aspect-[4/3] transition-all';
+                    btn.className = `modal-thumb-btn group relative rounded-xl overflow-hidden border-2 border-brand-blue ring-2 ring-brand-blue/30 ${activeModalProduct.verticalFit ? 'bg-white' : 'bg-brand-navy'} aspect-[4/3] transition-all`;
                 } else {
-                    btn.className = 'modal-thumb-btn group relative rounded-xl overflow-hidden border-2 border-slate-200 hover:border-brand-blue/60 bg-brand-navy aspect-[4/3] opacity-85 hover:opacity-100 transition-all';
+                    btn.className = `modal-thumb-btn group relative rounded-xl overflow-hidden border-2 border-slate-200 hover:border-brand-blue/60 ${activeModalProduct.verticalFit ? 'bg-white' : 'bg-brand-navy'} aspect-[4/3] opacity-85 hover:opacity-100 transition-all`;
                 }
             });
         }
 
-        function openPhotoLightbox() {
-            if (!activeModalProduct || !activeModalProduct.gallery) return;
-            const currentPhoto = activeModalProduct.gallery[currentGalleryIndex];
+        function openPhotoLightbox(src, caption, isVideo = false) {
             const lightbox = document.getElementById('photo-lightbox');
-            const stage = document.getElementById('lightbox-stage');
+            const img = document.getElementById('lightbox-img');
+            const video = document.getElementById('lightbox-video');
             const cap = document.getElementById('lightbox-caption');
-            stage.innerHTML = getProductIllustration(currentPhoto.visualType);
-            cap.textContent = currentPhoto.label || '';
+
+            if (isVideo) {
+                img.classList.add('hidden');
+                img.src = '';
+                video.classList.remove('hidden');
+                video.src = src;
+            } else {
+                video.classList.add('hidden');
+                video.src = '';
+                img.classList.remove('hidden');
+                img.src = src;
+            }
+            cap.textContent = caption || '';
             lightbox.classList.remove('hidden');
             lightbox.classList.add('flex');
             lucide.createIcons();
@@ -1469,6 +1457,8 @@
 
         function closePhotoLightbox() {
             const lightbox = document.getElementById('photo-lightbox');
+            const video = document.getElementById('lightbox-video');
+            if (video) video.src = '';
             lightbox.classList.add('hidden');
             lightbox.classList.remove('flex');
         }
@@ -1501,22 +1491,33 @@
             let visualMediaHTML = '';
             if (product.gallery && product.gallery.length > 0) {
                 const firstPhoto = product.gallery[0];
-                const thumbsHTML = product.gallery.map((photo, idx) => `
-                    <button type="button" onclick="setModalGallerySlide(${idx})" class="modal-thumb-btn group relative rounded-xl overflow-hidden border-2 ${idx === 0 ? 'border-brand-blue ring-2 ring-brand-blue/30' : 'border-slate-200 hover:border-brand-blue/60 opacity-85 hover:opacity-100'} bg-brand-navy aspect-[4/3] transition-all" title="${photo.label}">
-                        <div class="w-full h-full pointer-events-none">
-                            ${getProductIllustration(photo.visualType)}
-                        </div>
-                        <span class="absolute bottom-1 left-1 right-1 px-1.5 py-0.5 rounded bg-black/75 text-[10px] font-semibold text-white truncate text-center">
-                            ${idx === 0 ? 'Студійне' : `Фото ${idx + 1}`}
-                        </span>
-                    </button>
-                `).join('');
+                const firstIsVideo = firstPhoto.type === 'video';
+                const thumbsHTML = product.gallery.map((photo, idx) => {
+                    const isVid = photo.type === 'video';
+                    return `
+                        <button type="button" onclick="setModalGallerySlide(${idx})" class="modal-thumb-btn group relative rounded-xl overflow-hidden border-2 ${idx === 0 ? 'border-brand-blue ring-2 ring-brand-blue/30' : 'border-slate-200 hover:border-brand-blue/60 opacity-85 hover:opacity-100'} ${product.verticalFit ? 'bg-white' : 'bg-brand-navy'} aspect-[4/3] transition-all" title="${photo.label}">
+                            ${isVid ? `
+                                <div class="w-full h-full bg-brand-navy flex flex-col items-center justify-center text-white gap-1">
+                                    <i data-lucide="play-circle" class="w-6 h-6 text-brand-blue"></i>
+                                    <span class="text-[10px] font-bold text-slate-200">Відео</span>
+                                </div>
+                            ` : `
+                                <img src="${photo.src}" alt="${photo.label}" class="w-full h-full ${product.verticalFit ? 'object-contain p-1' : 'object-cover object-center'} group-hover:scale-105 transition-transform duration-300" onerror="this.src='https://placehold.co/320x240/0b0f17/38bdf8?text=Фото+${idx + 1}'">
+                            `}
+                            <span class="absolute bottom-1 left-1 right-1 px-1.5 py-0.5 rounded bg-black/75 text-[10px] font-semibold text-white truncate text-center">
+                                ${idx === 0 ? 'Головне' : photo.label}
+                            </span>
+                        </button>
+                    `;
+                }).join('');
 
                 visualMediaHTML = `
                     <div class="space-y-3">
-                        <div class="relative rounded-2xl overflow-hidden bg-brand-navy border border-slate-800 aspect-[4/3] flex items-center justify-center shadow-lg group">
-                            <div id="modal-main-stage" onclick="openPhotoLightbox()" class="cursor-zoom-in w-full h-full transition-all duration-300">
-                                ${getProductIllustration(firstPhoto.visualType)}
+                        <div class="relative rounded-2xl overflow-hidden ${product.verticalFit ? 'bg-white border-slate-200 p-4' : 'bg-brand-navy border-slate-800'} border aspect-[4/3] flex items-center justify-center shadow-lg group">
+                            <img id="modal-main-photo" onclick="openPhotoLightbox(this.src, document.getElementById('modal-photo-caption').textContent, false)" src="${firstIsVideo ? '' : firstPhoto.src}" alt="${firstPhoto.label}" class="${firstIsVideo ? 'hidden' : ''} cursor-zoom-in w-full h-full ${product.verticalFit ? 'object-contain' : 'object-cover object-center'} transition-all duration-300" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                            <iframe id="modal-main-video" src="${firstIsVideo ? firstPhoto.src : ''}" allow="autoplay; encrypted-media" allowfullscreen class="${firstIsVideo ? '' : 'hidden'} w-full h-full border-0 rounded-xl"></iframe>
+                            <div class="hidden w-full h-full">
+                                ${getProductIllustration(product.visualType)}
                             </div>
 
                             <!-- Кнопки перемикання слайдів -->
@@ -1528,22 +1529,39 @@
                             </button>
 
                             <!-- Кнопка збільшення фото -->
-                            <button type="button" onclick="openPhotoLightbox()" class="absolute top-3 right-3 px-2.5 py-1.5 rounded-xl bg-brand-dark/80 hover:bg-brand-blue text-white text-xs font-semibold border border-slate-700 flex items-center gap-1.5 transition-colors" title="Збільшити фото">
+                            <button id="modal-zoom-btn" type="button" onclick="openPhotoLightbox(document.getElementById('modal-main-photo').src, document.getElementById('modal-photo-caption').textContent, false)" class="${firstIsVideo ? 'hidden' : ''} absolute top-3 right-3 px-2.5 py-1.5 rounded-xl bg-brand-dark/80 hover:bg-brand-blue text-white text-xs font-semibold border border-slate-700 flex items-center gap-1.5 transition-colors" title="Збільшити фото">
                                 <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
                                 <span>Збільшити</span>
                             </button>
 
-                            <!-- Підпис поточного фото та лічильник -->
-                            <div class="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl bg-brand-dark/85 backdrop-blur-sm border border-slate-700/80 text-xs text-white">
-                                <span id="modal-photo-caption" class="truncate font-medium">${firstPhoto.label}</span>
-                                <span id="modal-photo-counter" class="shrink-0 font-bold text-brand-glow">1 / ${product.gallery.length}</span>
+                            <!-- Підпис та лічильник фото -->
+                            <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 pointer-events-none">
+                                <span id="modal-photo-caption" class="px-3 py-1 rounded-xl bg-brand-dark/85 backdrop-blur-sm border border-slate-700/80 text-xs font-semibold text-white truncate">
+                                    ${firstPhoto.label}
+                                </span>
+                                <span id="modal-photo-counter" class="px-2.5 py-1 rounded-xl bg-brand-blue text-white text-xs font-bold shrink-0">
+                                    1 / ${product.gallery.length}
+                                </span>
                             </div>
                         </div>
 
-                        <!-- Мініатюри всіх 3 фотографій (студійне + 2 живі фото) -->
+                        <!-- Мініатюри всіх фотографій -->
                         <div class="grid grid-cols-3 gap-2.5">
                             ${thumbsHTML}
                         </div>
+                    </div>
+                `;
+            } else if (product.mainImage) {
+                visualMediaHTML = `
+                    <div class="relative rounded-2xl overflow-hidden ${product.verticalFit ? 'bg-white border-slate-200 p-4' : 'bg-brand-navy border-slate-800'} border aspect-[4/3] flex items-center justify-center shadow-lg group">
+                        <img onclick="openPhotoLightbox(this.src, '${product.title.replace(/'/g, "\\'")}')" src="${product.mainImage}" alt="${product.title}" class="cursor-zoom-in w-full h-full ${product.verticalFit ? 'object-contain' : 'object-cover object-center'} transition-all duration-300" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                        <div class="hidden w-full h-full">
+                            ${getProductIllustration(product.visualType)}
+                        </div>
+                        <button type="button" onclick="openPhotoLightbox('${product.mainImage}', '${product.title.replace(/'/g, "\\'")}')" class="absolute top-3 right-3 px-2.5 py-1.5 rounded-xl bg-brand-dark/80 hover:bg-brand-blue text-white text-xs font-semibold border border-slate-700 flex items-center gap-1.5 transition-colors" title="Збільшити фото">
+                            <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                            <span>Збільшити</span>
+                        </button>
                     </div>
                 `;
             } else {
@@ -1993,7 +2011,125 @@
         document.addEventListener('DOMContentLoaded', () => {
             lucide.createIcons();
             updateHeaderBadges();
+            initSpaceFlightEffect();
         });
+
+        // =========================================================================
+        // 9. ЕФЕКТ ПОЛЬОТУ В КОСМОСІ (Швидкість: 0.7, Кількість: 130, Хвіст: 85)
+        // =========================================================================
+        function initSpaceFlightEffect() {
+            const canvas = document.getElementById('space-flight-canvas');
+            const heroSection = canvas ? canvas.parentElement : null;
+            if (!canvas || !heroSection) return;
+
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return;
+
+            const STAR_COUNT = 130;
+            const STAR_SPEED = 0.7;
+            const TAIL_LENGTH = 85;
+
+            let width = 0;
+            let height = 0;
+            let centerX = 0;
+            let centerY = 0;
+            let maxDepth = 1000;
+            let stars = [];
+
+            function createStar(randomInitialZ = false) {
+                const spreadX = Math.max(width, 600) * 1.4;
+                const spreadY = Math.max(height, 400) * 1.4;
+                return {
+                    x: (Math.random() - 0.5) * spreadX,
+                    y: (Math.random() - 0.5) * spreadY,
+                    z: randomInitialZ ? Math.random() * maxDepth + 1 : maxDepth,
+                    size: Math.random() * 1.6 + 0.7,
+                    tint: Math.random() > 0.22 ? '56, 189, 248' : '224, 242, 254'
+                };
+            }
+
+            function resizeCanvas() {
+                const rect = heroSection.getBoundingClientRect();
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                width = Math.max(rect.width, 1);
+                height = Math.max(rect.height, 1);
+                centerX = width / 2;
+                centerY = height / 2;
+                maxDepth = Math.max(width, height) * 0.9 + 250;
+
+                canvas.width = Math.floor(width * dpr);
+                canvas.height = Math.floor(height * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+                if (stars.length === 0) {
+                    stars = Array.from({ length: STAR_COUNT }, () => createStar(true));
+                }
+            }
+
+            function projectPoint(x, y, z) {
+                const safeZ = Math.max(z, 1);
+                const fov = Math.min(width, height) * 0.75 + 260;
+                const scale = fov / safeZ;
+                return {
+                    px: centerX + x * scale,
+                    py: centerY + y * scale,
+                    scale
+                };
+            }
+
+            function animateStars() {
+                ctx.clearRect(0, 0, width, height);
+
+                for (let i = 0; i < stars.length; i++) {
+                    const star = stars[i];
+                    star.z -= STAR_SPEED;
+
+                    if (star.z <= 1) {
+                        stars[i] = createStar(false);
+                        continue;
+                    }
+
+                    const curr = projectPoint(star.x, star.y, star.z);
+                    const tailZ = Math.min(star.z + TAIL_LENGTH, maxDepth);
+                    const prev = projectPoint(star.x, star.y, tailZ);
+
+                    if (
+                        curr.px < -120 || curr.px > width + 120 ||
+                        curr.py < -120 || curr.py > height + 120
+                    ) {
+                        stars[i] = createStar(false);
+                        continue;
+                    }
+
+                    const depthRatio = 1 - star.z / maxDepth;
+                    const alpha = Math.min(Math.max(depthRatio * 0.95, 0.12), 0.95);
+                    const lineWidth = Math.min(Math.max(star.size * curr.scale * 0.85, 0.6), 3);
+
+                    const gradient = ctx.createLinearGradient(prev.px, prev.py, curr.px, curr.py);
+                    gradient.addColorStop(0, `rgba(${star.tint}, 0)`);
+                    gradient.addColorStop(1, `rgba(${star.tint}, ${alpha.toFixed(3)})`);
+
+                    ctx.beginPath();
+                    ctx.moveTo(prev.px, prev.py);
+                    ctx.lineTo(curr.px, curr.py);
+                    ctx.strokeStyle = gradient;
+                    ctx.lineWidth = lineWidth;
+                    ctx.lineCap = 'round';
+                    ctx.stroke();
+
+                    ctx.beginPath();
+                    ctx.arc(curr.px, curr.py, Math.max(lineWidth * 0.75, 1.1), 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(255, 255, 255, ${(alpha * 0.9).toFixed(3)})`;
+                    ctx.fill();
+                }
+
+                requestAnimationFrame(animateStars);
+            }
+
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+            requestAnimationFrame(animateStars);
+        }
     </script>
 </body>
 </html>
